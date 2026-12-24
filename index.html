@@ -1,383 +1,392 @@
-<!DOCTYPE html>
+<DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fresh Basket - Farm Fresh Groceries Delivered Daily</title>
+    <title>Fresh Basket — Farm Fresh Groceries Delivered Daily</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="brand.css">
 </head>
 <body>
+
+    <!-- Header -->
     <header class="site-header">
         <div class="nav container">
             <a class="brand" href="index.html">
-                <span class="brand-mark">FB</span>
-                <span class="brand-name">Fresh Basket</span>
+                <div class="brand-mark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                </div>
+                <span>Fresh Basket</span>
             </a>
             <ul class="nav-links" id="nav-links">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="shop.html">Shop</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="about.html">About Us</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
             <div class="nav-actions">
-                <button class="icon-btn" aria-label="Search">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
+                <button class="icon-btn" aria-label="Search products">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </button>
-                <button class="icon-btn" aria-label="Cart">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                    </svg>
+                <button class="icon-btn" aria-label="Shopping Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                     <span class="badge">0</span>
                 </button>
             </div>
-            <button class="nav-toggle" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
         </div>
     </header>
+
+    <!-- Main Content -->
     <main>
-        <section class="hero">
-            <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-copy">
-                        <h1>Farm Fresh Groceries Delivered Daily</h1>
-                        <p class="lead">Discover the freshest produce, artisanal products, and delicious treats delivered straight to your doorstep.</p>
-                        <div class="hero-actions">
-                            <a href="shop.html" class="btn btn-primary">Shop Now</a>
-                            <a href="#departments" class="btn btn-ghost">Browse Departments</a>
+
+        <!-- Hero Section -->
+        <section class="hero section">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow">🌱 100% Organic & Locally Sourced</span>
+                    <h1>Farm Fresh Groceries Delivered to Your Doorstep</h1>
+                    <p class="lead">Experience vibrant, hand-picked produce, artisan bakery goods, pasture-raised dairy, and premium pantry essentials delivered fresh from sustainable local farms daily.</p>
+                    <div class="hero-actions">
+                        <a href="shop.html" class="btn btn-primary">Shop All Groceries</a>
+                        <a href="about.html" class="btn btn-ghost">Our Farmer Network</a>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <strong>24+</strong>
+                            <span>Organic Departments</span>
+                        </div>
+                        <div class="stat">
+                            <strong>15m+</strong>
+                            <span>Express Delivery</span>
+                        </div>
+                        <div class="stat">
+                            <strong>4.9★</strong>
+                            <span>Customer Rating</span>
                         </div>
                     </div>
-                    <div class="hero-art">
-                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="50" y="50" width="300" height="200" rx="10" fill="var(--primary)" opacity="0.2"/>
-                            <circle cx="150" cy="150" r="30" fill="var(--accent)"/>
-                            <circle cx="250" cy="150" r="30" fill="var(--primary)"/>
-                            <rect x="120" y="120" width="60" height="60" fill="var(--surface)" rx="5"/>
-                            <rect x="220" y="120" width="60" height="60" fill="var(--surface)" rx="5"/>
-                            <path d="M150 180 Q175 200 200 180" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            <path d="M150 180 Q175 220 200 180" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            <path d="M150 180 Q175 240 200 180" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            <path d="M150 180 Q175 260 200 180" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            <path d="M150 180 Q175 280 200 180" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            <path d="M150 180 Q175 300 200 180" stroke="var(--ink)" stroke-width="2" fill="none"/>
+                </div>
+                <div class="hero-art">
+                    <div class="hero-card">
+                        <!-- Detailed SVG Grocery Composition -->
+                        <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+                            <!-- Background Glow -->
+                            <circle cx="210" cy="210" r="180" fill="var(--surface-2)" opacity="0.6" />
+                            
+                            <!-- Woven Basket Base -->
+                            <path d="M90 220L110 350H310L330 220H90Z" fill="#D29034" stroke="#A06518" stroke-width="4" stroke-linejoin="round" />
+                            <path d="M110 350L130 220M150 350L170 220M190 350L210 220M230 350L250 220M270 350L290 220" stroke="#A06518" stroke-width="2" opacity="0.5" />
+                            <ellipse cx="210" cy="220" rx="120" ry="25" fill="#E3A444" stroke="#A06518" stroke-width="4" />
+                            <path d="M130 150C130 111.34 166.34 80 210 80C253.66 80 290 111.34 290 150" stroke="#A06518" stroke-width="8" stroke-linecap="round" fill="none" />
+                            
+                            <!-- Produce Stack -->
+                            <!-- Apple 1 -->
+                            <circle cx="170" cy="180" r="32" fill="#E74C3C" stroke="#C0392B" stroke-width="3" />
+                            <path d="M170 148V140" stroke="#78281F" stroke-width="4" stroke-linecap="round" />
+                            <path d="M173 143C178 140 182 143 182 147" stroke="#27AE60" stroke-width="3" fill="none" stroke-linecap="round" />
+                            
+                            <!-- Apple 2 / Orange -->
+                            <circle cx="240" cy="175" r="35" fill="#F39C12" stroke="#D68910" stroke-width="3" />
+                            <circle cx="240" cy="175" r="35" fill="url(#orange-texture)" opacity="0.3" />
+                            <path d="M240 140V135" stroke="#7E5109" stroke-width="4" stroke-linecap="round" />
+                            
+                            <!-- Avocado -->
+                            <ellipse cx="205" cy="130" rx="22" ry="30" fill="#27AE60" stroke="#196F3D" stroke-width="3" />
+                            <ellipse cx="205" cy="135" rx="14" ry="18" fill="#A9DFBF" />
+                            <circle cx="205" cy="138" r="7" fill="#7E5109" />
+
+                            <!-- Greens Leaf Bunch -->
+                            <path d="M120 190C110 160 140 130 160 150C180 130 200 160 190 190" fill="#2ECC71" opacity="0.9" stroke="#145A32" stroke-width="3" />
+                            <path d="M260 190C280 160 270 130 250 140C230 120 210 150 220 190" fill="#2ECC71" opacity="0.9" stroke="#145A32" stroke-width="3" />
+
+                            <!-- Milk Bottle Peeking Out -->
+                            <rect x="185" y="60" width="50" height="90" rx="8" fill="#FFFFFF" stroke="#BDC3C7" stroke-width="3" />
+                            <path d="M195 60V45H225V60" fill="#ECF0F1" stroke="#BDC3C7" stroke-width="3" />
+                            <rect x="195" y="75" width="30" height="35" rx="4" fill="#277243" />
+                            <text x="210" y="98" fill="white" font-size="12" font-weight="bold" text-anchor="middle">MILK</text>
+
+                            <!-- Floating Badge -->
+                            <g transform="translate(290, 260)">
+                                <circle cx="35" cy="35" r="35" fill="var(--primary)" />
+                                <text x="35" y="32" fill="white" font-size="11" font-weight="bold" text-anchor="middle">100%</text>
+                                <text x="35" y="47" fill="white" font-size="11" font-weight="bold" text-anchor="middle">ORGANIC</text>
+                            </g>
                         </svg>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="section-alt">
+
+        <!-- Trust Strip -->
+        <div class="section-alt">
             <div class="container">
                 <div class="grid grid-4">
-                    <div class="icon-badge">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
-                        <h3>Daily Deliveries</h3>
-                        <p>Fresh groceries delivered to your door every day.</p>
+                    <div class="feature">
+                        <div class="icon-badge">🚚</div>
+                        <h3>Same-Day Delivery</h3>
+                        <p>Order by 2 PM for reliable doorstep delivery in temperature-controlled vans.</p>
                     </div>
-                    <div class="icon-badge">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
-                        </svg>
-                        <h3>Organic Selection</h3>
-                        <p>Handpicked organic produce and artisanal products.</p>
+                    <div class="feature">
+                        <div class="icon-badge">🌿</div>
+                        <h3>Certified Organic</h3>
+                        <p>Partnered strictly with certified local regenerative farms and ranches.</p>
                     </div>
-                    <div class="icon-badge">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="1" y="3" width="15" height="13"></rect>
-                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                        </svg>
-                        <h3>Local Sourcing</h3>
-                        <p>Support local farmers and producers.</p>
+                    <div class="feature">
+                        <div class="icon-badge">🔒</div>
+                        <h3>Freshness Guaranteed</h3>
+                        <p>100% money-back freshness guarantee on all produce, meats, and bakery.</p>
                     </div>
-                    <div class="icon-badge">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                        <h3>Family Owned</h3>
-                        <p>Proudly serving your community since 1995.</p>
+                    <div class="feature">
+                        <div class="icon-badge">💚</div>
+                        <h3>Zero Plastic Policy</h3>
+                        <p>Eco-friendly compostable packaging and reusable glass bottle returns.</p>
                     </div>
                 </div>
             </div>
-        </section>
-        <section id="departments" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Shop by Department</h2>
-                    <p class="lead">Browse our wide selection of fresh groceries and pantry staples.</p>
-                </div>
-                <div class="grid grid-4">
-                    <a href="shop.html?category=produce" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🍎</div>
-                            <h3>Produce</h3>
-                            <p>Farm-fresh organic fruits and crisp vegetables delivered daily.</p>
-                        </div>
-                    </a>
-                    <a href="shop.html?category=dairy-eggs" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🥛</div>
-                            <h3>Dairy & Eggs</h3>
-                            <p>Wholesome milk, artisanal cheeses, and pasture-raised eggs.</p>
-                        </div>
-                    </a>
-                    <a href="shop.html?category=bakery" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🍞</div>
-                            <h3>Bakery</h3>
-                            <p>Freshly baked artisan breads, pastries, and sweet treats.</p>
-                        </div>
-                    </a>
-                    <a href="shop.html?category=meat" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🥩</div>
-                            <h3>Meat & Seafood</h3>
-                            <p>Responsibly sourced premium cuts and fresh catch of the day.</p>
-                        </div>
-                    </a>
-                    <a href="shop.html?category=pantry" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🥫</div>
-                            <h3>Pantry</h3>
-                            <p>Essential grains, oils, organic spices, and gourmet sauces.</p>
-                        </div>
-                    </a>
-                    <a href="shop.html?category=beverages" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🥤</div>
-                            <h3>Beverages</h3>
-                            <p>Cold-pressed juices, craft sodas, and organic roasted coffees.</p>
-                        </div>
-                    </a>
-                    <a href="shop.html?category=snacks" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🍪</div>
-                            <h3>Snacks</h3>
-                            <p>Wholesome munchies, artisan crackers, and delicious treats.</p>
-                        </div>
-                    </a>
-                    <a href="shop.html?category=frozen" class="card">
-                        <div class="card-body">
-                            <div class="card-icon">🍦</div>
-                            <h3>Frozen</h3>
-                            <p>Quick family meals, organic frozen berries, and craft gelato.</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section class="section-alt">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Featured Seasonal Items</h2>
-                    <p class="lead">Discover our handpicked selection of seasonal favorites.</p>
-                </div>
-                <div class="grid grid-4">
-                    <div class="card">
-                        <div class="card-media">
-                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="50" y="50" width="100" height="100" fill="var(--primary)" opacity="0.2"/>
-                                <circle cx="100" cy="100" r="40" fill="var(--primary)"/>
-                                <path d="M100 60 Q120 80 100 100" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                                <path d="M100 60 Q80 80 100 100" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            </svg>
-                        </div>
-                        <div class="card-body">
-                            <h3>Crisp Honeycrisp Apples</h3>
-                            <p>Hand-picked from orchards in the Hood River Valley, featuring a perfect balance of crisp sweetness and tartness. Ideal for midday snacking, lunchbox treats, or baking into autumn crisps.</p>
-                            <div class="card-foot">
-                                <span class="price">$2.99/lb</span>
-                                <span class="rating">★ 4.9</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-media">
-                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="50" y="50" width="100" height="100" fill="var(--primary)" opacity="0.2"/>
-                                <ellipse cx="100" cy="100" rx="40" ry="30" fill="var(--accent)"/>
-                                <path d="M100 70 Q120 90 100 110" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                                <path d="M100 70 Q80 90 100 110" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            </svg>
-                        </div>
-                        <div class="card-body">
-                            <h3>Organic Hass Avocados</h3>
-                            <p>Creamy, rich-textured organic avocados sourced sustainably from family farms in California. Packed with healthy fats and essential nutrients, they're perfect for guacamole, salads, or enjoyed as a snack.</p>
-                            <div class="card-foot">
-                                <span class="price">$4.99/4-pack</span>
-                                <span class="rating">★ 4.8</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-media">
-                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="50" y="50" width="100" height="100" fill="var(--primary)" opacity="0.2"/>
-                                <rect x="70" y="70" width="60" height="60" fill="var(--surface)" rx="5"/>
-                                <path d="M70 100 Q100 120 130 100" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                                <path d="M70 100 Q100 80 130 100" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            </svg>
-                        </div>
-                        <div class="card-body">
-                            <h3>Artisan Sourdough Bread</h3>
-                            <p>Slow-fermented sourdough bread baked daily in our bakery, featuring a crisp crust and chewy interior. Perfect for sandwiches, toast, or enjoying with butter and jam.</p>
-                            <div class="card-foot">
-                                <span class="price">$5.99/loaf</span>
-                                <span class="rating">★ 4.7</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-media">
-                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="50" y="50" width="100" height="100" fill="var(--primary)" opacity="0.2"/>
-                                <path d="M100 70 Q120 90 100 110" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                                <path d="M100 70 Q80 90 100 110" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                                <path d="M100 110 Q120 130 100 150" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                                <path d="M100 110 Q80 130 100 150" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                            </svg>
-                        </div>
-                        <div class="card-body">
-                            <h3>Grass-Fed Ribeye Steak</h3>
-                            <p>Premium ribeye steaks sourced from grass-fed cattle raised on family farms in Colorado. Juicy, flavorful, and packed with omega-3 fatty acids, these steaks are perfect for grilling or pan-searing.</p>
-                            <div class="card-foot">
-                                <span class="price">$14.99/lb</span>
-                                <span class="rating">★ 4.9</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
+
+        <!-- Departments Grid -->
         <section class="section">
             <div class="container">
                 <div class="section-head">
-                    <h2>What Our Customers Say</h2>
-                    <p class="lead">Hear from our satisfied customers about their Fresh Basket experience.</p>
+                    <span class="eyebrow">Explore Aisles</span>
+                    <h2>Shop by Department</h2>
+                    <p class="lead">Browse our meticulously curated selection of fresh foods and pantry staples.</p>
+                </div>
+                <div class="grid grid-4" id="departments-grid">
+                    <!-- Populated dynamically or via static cards -->
+                    <a href="shop.html?dept=produce" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🍎</div>
+                        <h3>Produce</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Farm-fresh organic fruits and crisp vegetables delivered daily.</p>
+                    </a>
+                    <a href="shop.html?dept=dairy-eggs" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🥛</div>
+                        <h3>Dairy & Eggs</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Wholesome milk, artisanal cheeses, and pasture-raised eggs.</p>
+                    </a>
+                    <a href="shop.html?dept=bakery" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🍞</div>
+                        <h3>Bakery</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Freshly baked artisan breads, pastries, and sweet treats.</p>
+                    </a>
+                    <a href="shop.html?dept=meat" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🥩</div>
+                        <h3>Meat & Seafood</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Responsibly sourced premium cuts and fresh catch of the day.</p>
+                    </a>
+                    <a href="shop.html?dept=pantry" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🥫</div>
+                        <h3>Pantry</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Essential grains, oils, organic spices, and gourmet sauces.</p>
+                    </a>
+                    <a href="shop.html?dept=beverages" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🥤</div>
+                        <h3>Beverages</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Cold-pressed juices, craft sodas, and organic roasted coffees.</p>
+                    </a>
+                    <a href="shop.html?dept=snacks" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🍪</div>
+                        <h3>Snacks</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Wholesome munchies, artisan crackers, and delicious treats.</p>
+                    </a>
+                    <a href="shop.html?dept=frozen" class="card card-body" style="text-decoration:none; color:inherit;">
+                        <div style="font-size:2.5rem; margin-bottom:0.75rem;">🍦</div>
+                        <h3>Frozen</h3>
+                        <p style="color:var(--muted); font-size:0.9rem;">Quick family meals, organic frozen berries, and craft gelato.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Best Sellers -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Customer Favorites</span>
+                    <h2>Best Sellers This Week</h2>
+                    <p class="lead">Discover the items our community loves most, packed with farm-fresh goodness.</p>
+                </div>
+                <div class="grid grid-4" id="featured-products">
+                    <!-- Dynamic Product Cards injected by app.js -->
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="shop.html" class="btn btn-primary">View All 24 Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seasonal Recipe Inspiration -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Kitchen Inspiration</span>
+                    <h2>Seasonal Recipes & Tips</h2>
+                    <p class="lead">Easy, wholesome dishes crafted by our in-house chef using Fresh Basket ingredients.</p>
                 </div>
                 <div class="grid grid-3">
-                    <div class="card">
+                    <article class="card">
+                        <div class="card-media" style="background: linear-gradient(135deg, #E67E22, #D35400); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+                            🥗
+                        </div>
                         <div class="card-body">
-                            <div class="quote">
-                                <p>"Fresh Basket has completely transformed my grocery shopping experience. The quality of the produce is outstanding, and the convenience of having fresh groceries delivered daily is unmatched."</p>
-                            </div>
-                            <div class="avatar">
-                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
-                                <div>
-                                    <h3>Sarah Johnson</h3>
-                                    <p>Verified Customer</p>
-                                </div>
+                            <span class="tag">Produce • 15 Mins</span>
+                            <h3>Crisp Honeycrisp & Walnut Green Salad</h3>
+                            <p style="color:var(--muted); font-size:0.95rem;">Toss baby spinach, sliced Hood River apples, candied walnuts, and crumbled sharp cheddar with homemade honey-lemon vinaigrette.</p>
+                        </div>
+                        <div class="card-foot">
+                            <a href="shop.html?dept=produce" class="btn btn-sm btn-ghost">Shop Ingredients</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-media" style="background: linear-gradient(135deg, #277243, #195230); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+                            🥑
+                        </div>
+                        <div class="card-body">
+                            <span class="tag">Bakery • 10 Mins</span>
+                            <h3>Artisan Avocado & Poached Egg Toast</h3>
+                            <p style="color:var(--muted); font-size:0.95rem;">Layer smashed organic Hass avocados and pasture-raised poached eggs onto toasted rustic sourdough boule with chili flakes.</p>
+                        </div>
+                        <div class="card-foot">
+                            <a href="shop.html?dept=bakery" class="btn btn-sm btn-ghost">Shop Ingredients</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-media" style="background: linear-gradient(135deg, #3498DB, #2980B9); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+                            🍲
+                        </div>
+                        <div class="card-body">
+                            <span class="tag">Meat & Seafood • 25 Mins</span>
+                            <h3>Pan-Seared Salmon with Herb Butter</h3>
+                            <p style="color:var(--muted); font-size:0.95rem;">Savor wild Alaskan sockeye salmon fillets seared in grass-fed butter, garlic, and fresh rosemary with roasted vine tomatoes.</p>
+                        </div>
+                        <div class="card-foot">
+                            <a href="shop.html?dept=meat" class="btn btn-sm btn-ghost">Shop Ingredients</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Loved by Thousands</span>
+                    <h2>What Our Shoppers Say</h2>
+                    <p class="lead">Real reviews from families who trust Fresh Basket for their weekly grocery delivery.</p>
+                </div>
+                <div class="grid grid-3">
+                    <div class="card card-body">
+                        <div style="color: #F39C12; margin-bottom: 0.75rem; font-size: 1.25rem;">★★★★★</div>
+                        <p style="font-style: italic; margin-bottom: 1.5rem;">"The quality of the produce is simply unmatched. The Honeycrisp apples are as crisp as if I picked them myself, and the same-day delivery makes meal prepping effortless!"</p>
+                        <div style="display:flex; align-items:center; gap:0.75rem;">
+                            <div class="avatar" style="background:var(--primary); color:white; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">SA</div>
+                            <div>
+                                <strong>Sarah Anderson</strong>
+                                <div style="font-size:0.85rem; color:var(--muted);">Verified Subscriber</div>
                             </div>
                         </div>
                     </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="quote">
-                                <p>"I've been a customer of Fresh Basket for over a year now, and I'm always impressed by the freshness and variety of their products. The customer service is excellent, and the prices are very reasonable."</p>
-                            </div>
-                            <div class="avatar">
-                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
-                                <div>
-                                    <h3>Michael Chen</h3>
-                                    <p>Verified Customer</p>
-                                </div>
+                    <div class="card card-body">
+                        <div style="color: #F39C12; margin-bottom: 0.75rem; font-size: 1.25rem;">★★★★★</div>
+                        <p style="font-style: italic; margin-bottom: 1.5rem;">"Switching to Fresh Basket's pasture-raised milk and artisan sourdough has transformed our family breakfasts. Incredible customer care and eco-friendly packaging."</p>
+                        <div style="display:flex; align-items:center; gap:0.75rem;">
+                            <div class="avatar" style="background:var(--accent); color:white; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">DM</div>
+                            <div>
+                                <strong>David Martinez</strong>
+                                <div style="font-size:0.85rem; color:var(--muted);">Loyal Customer</div>
                             </div>
                         </div>
                     </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="quote">
-                                <p>"As a busy professional, Fresh Basket has been a lifesaver. The ability to order groceries online and have them delivered fresh to my doorstep saves me so much time and effort. Highly recommended!"</p>
-                            </div>
-                            <div class="avatar">
-                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Davis">
-                                <div>
-                                    <h3>Emily Davis</h3>
-                                    <p>Verified Customer</p>
-                                </div>
+                    <div class="card card-body">
+                        <div style="color: #F39C12; margin-bottom: 0.75rem; font-size: 1.25rem;">★★★★★</div>
+                        <p style="font-style: italic; margin-bottom: 1.5rem;">"The wild Alaskan salmon and organic ribeye steaks are restaurant quality. I love knowing exactly which regional ranches my food comes from."</p>
+                        <div style="display:flex; align-items:center; gap:0.75rem;">
+                            <div class="avatar" style="background:#2980B9; color:white; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">EL</div>
+                            <div>
+                                <strong>Emily Lawson</strong>
+                                <div style="font-size:0.85rem; color:var(--muted);">Home Chef</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- Newsletter CTA Band -->
+        <section class="section cta-band" style="background: var(--primary); color: white; text-align: center;">
+            <div class="container" style="max-width: 700px;">
+                <span class="eyebrow" style="color: #A9DFBF;">Join Our Community</span>
+                <h2 style="color: white; margin-bottom: 1rem;">Get $15 Off Your First Grocery Order</h2>
+                <p style="color: #E8F8F5; margin-bottom: 2rem;">Subscribe to our weekly newsletter for seasonal recipes, member-only discounts, and farm-fresh updates.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Successfully subscribed! Check your inbox for your $15 voucher.'); this.reset();" style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+                    <input type="email" placeholder="Enter your email address" required aria-label="Email address" style="padding: 0.85rem 1.25rem; border-radius: var(--radius); border: none; font-size: 1rem; min-width: 280px; flex: 1;">
+                    <button type="submit" class="btn btn-accent" style="background: var(--accent); color: white;">Claim $15 Off</button>
+                </form>
+            </div>
+        </section>
+
     </main>
+
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-section">
-                    <h3>Fresh Basket</h3>
-                    <p>Farm Fresh Groceries Delivered Daily</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="Instagram">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="Twitter">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
-                            </svg>
-                        </a>
-                    </div>
+                <div>
+                    <a class="brand" href="index.html" style="margin-bottom: 1rem; display:inline-flex;">
+                        <div class="brand-mark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        </div>
+                        <span>Fresh Basket</span>
+                    </a>
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">Your neighborhood farm-fresh grocery market delivering wholesome organic foods directly to your table daily.</p>
+                    <p style="color: var(--muted); font-size: 0.85rem;">📍 742 Evergreen Terrace, Portland, OR<br>📞 (555) 839-2910<br>✉️ hello@freshbasket.com</p>
                 </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="shop.html">Shop</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                <div>
+                    <h4>Departments</h4>
+                    <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem; font-size:0.9rem;">
+                        <li><a href="shop.html?dept=produce">Produce & Fruits</a></li>
+                        <li><a href="shop.html?dept=dairy-eggs">Dairy & Pasture Eggs</a></li>
+                        <li><a href="shop.html?dept=bakery">Artisan Bakery</a></li>
+                        <li><a href="shop.html?dept=meat">Meat & Seafood</a></li>
+                        <li><a href="shop.html?dept=pantry">Pantry & Spices</a></li>
                     </ul>
                 </div>
-                <div class="footer-section">
-                    <h3>Contact Us</h3>
-                    <address>
-                        <p>123 Main Street</p>
-                        <p>Anytown, USA 12345</p>
-                        <p>Phone: (123) 456-7890</p>
-                        <p>Email: info@freshbasket.com</p>
-                    </address>
+                <div>
+                    <h4>Customer Care</h4>
+                    <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.5rem; font-size:0.9rem;">
+                        <li><a href="about.html">About Our Farmers</a></li>
+                        <li><a href="contact.html">Contact & Support</a></li>
+                        <li><a href="contact.html#faq">Delivery FAQ</a></li>
+                        <li><a href="checkout.html">Track Order</a></li>
+                        <li><a href="contact.html">Privacy Policy</a></li>
+                    </ul>
                 </div>
-                <div class="footer-section">
-                    <h3>Newsletter</h3>
-                    <p>Subscribe to our newsletter for the latest updates and promotions.</p>
-                    <form class="newsletter-form">
-                        <div class="field">
-                            <label for="email" class="visually-hidden">Email Address</label>
-                            <input type="email" id="email" placeholder="Your email address" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Subscribe</button>
-                    </form>
+                <div>
+                    <h4>Store Hours</h4>
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Monday — Sunday:</strong><br>7:00 AM — 9:00 PM</p>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Same-day delivery available for orders placed before 2:00 PM daily.</p>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
+            <div class="footer-bottom" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.06); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                <p style="color: var(--muted); font-size: 0.85rem;">&copy; 2025 Fresh Basket Grocery Co. All rights reserved.</p>
+                <div style="display:flex; gap:1rem; font-size:0.85rem; color:var(--muted);">
+                    <a href="contact.html">Terms of Service</a>
+                    <a href="contact.html">Privacy</a>
+                    <a href="contact.html">Cookie Preferences</a>
+                </div>
             </div>
         </div>
     </footer>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
