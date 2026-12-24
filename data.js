@@ -210,144 +210,95 @@ const products = [
     unit: '16oz bottle',
     rating: 4.6,
     image: 'kombucha',
-    description: 'Fermented live culture tea infused with organic tart raspberries and fragrant hibiscus flowers. Supports healthy digestion with a tangy, sparkling kick.'
+    description: 'Fermented live culture tea infused with organic tart raspberries and fragrant hibiscus flowers. Tangy, lightly fizzy, and packed with gut-friendly probiotics.'
   },
   {
     id: 'prod-21',
-    name: 'Stone-Ground Sea Salt Pita Chips',
-    category: 'snacks',
-    price: 3.79,
-    unit: '8oz bag',
-    rating: 4.7,
-    image: 'chips',
-    description: 'Bavarian sea salt dusted over crispy oven-baked pita triangles made from scratch. The ultimate crunch for dipping into fresh hummus, guacamole, or spinach dip.'
+    name: 'Artisan Sourdough Bread',
+    category: 'bakery',
+    price: 4.99,
+    unit: 'loaf',
+    rating: 4.9,
+    image: 'sourdough',
+    description: 'Fermented slowly over 24 hours using our signature wild starter to create a blistered crust and airy crumb. Perfect for sandwiches or toasted with butter.'
   },
   {
     id: 'prod-22',
-    name: 'Dark Chocolate Sea Salt Almonds',
-    category: 'snacks',
-    price: 4.99,
-    unit: '6oz pouch',
-    rating: 4.9,
-    image: 'almonds',
-    description: 'California almonds dry-roasted and enrobed in velvety 72% dark chocolate with a pinch of flaky sea salt. An exquisite balance of sweet and savory indulgence.'
+    name: 'Whole Grain Multiseed Bread',
+    category: 'bakery',
+    price: 3.99,
+    unit: 'loaf',
+    rating: 4.7,
+    image: 'multiseed-bread',
+    description: 'Packed with organic sprouted wheat, nutrient-rich flax, chia, and sunflower seeds. Provides long-lasting energy and robust nutty flavor for wholesome sandwiches.'
   },
   {
     id: 'prod-23',
-    name: 'Organic Berry Granola Clusters',
-    category: 'snacks',
-    price: 5.49,
-    unit: '12oz bag',
+    name: 'Organic Blueberries',
+    category: 'produce',
+    price: 4.99,
+    unit: '12oz',
     rating: 4.8,
-    image: 'granola',
-    description: 'Oven-baked whole grain oats tumbled with wild blueberries, pumpkin seeds, and pure maple syrup. Crunchy and sustaining for yogurt parfaits or trail snacking.'
+    image: 'blueberries',
+    description: 'Hand-picked from organic farms in the Pacific Northwest, featuring a perfect balance of sweetness and tartness. Ideal for snacking, baking, or adding to yogurt.'
   },
   {
     id: 'prod-24',
-    name: 'Artisanal Gelato Madagascar Vanilla',
-    category: 'frozen',
-    price: 6.99,
-    unit: 'pint',
-    rating: 4.9,
-    image: 'gelato',
-    description: 'Slow-churned Italian-style gelato featuring aromatic organic Madagascar vanilla bean specks. Silky smooth and rich for topping warm fruit cobblers.'
-  }
-];
-
-const weeklyDeals = [
-  products[0], // Crisp Honeycrisp Apples
-  products[4], // Pasture-Raised Whole Milk
-  products[8], // Rustic Sourdough Boule
-  products[13] // Wild Alaskan Sockeye Salmon
-];
-
-const bestSellers = [
-  products[1], // Organic Hass Avocados
-  products[6], // Free-Range Organic Eggs
-  products[9], // All-Butter Croissants
-  products[17] // Artisan Cold Brew Coffee
-];
-
-const recipes = [
-  {
-    id: 'rec-1',
-    title: 'Farm-Fresh Avocado Toast with Poached Egg',
-    prepTime: '15 mins',
-    difficulty: 'Easy',
-    image: 'avocado-toast',
-    description: 'Start your morning right with thick-cut sourdough, creamy mashed Hass avocados, and a perfectly runny pasture-raised egg.',
-    ingredients: ['Rustic Sourdough Boule', 'Organic Hass Avocados', 'Free-Range Organic Eggs', 'Baby Spinach & Kale Mix', 'Extra Virgin Olive Oil']
-  },
-  {
-    id: 'rec-2',
-    title: 'Wild Sockeye Salmon with Lemon Herb Slaw',
-    prepTime: '25 mins',
-    difficulty: 'Medium',
-    image: 'salmon-dish',
-    description: 'Pan-seared wild Alaskan salmon served atop a crisp, zesty bed of baby greens and organic carrots.',
-    ingredients: ['Wild Alaskan Sockeye Salmon', 'Baby Spinach & Kale Mix', 'Ripe Vine Tomatoes', 'Cold-Pressed Valencia Orange Juice']
-  },
-  {
-    id: 'rec-3',
-    title: 'Berry Granola Yogurt Breakfast Bowl',
-    prepTime: '5 mins',
-    difficulty: 'Easy',
-    image: 'bowl',
-    description: 'Layer probiotic Greek yogurt with crunchy berry granola clusters and fresh seasonal fruit for a vibrant morning boost.',
-    ingredients: ['Greek Whole Milk Yogurt', 'Organic Berry Granola Clusters', 'Crisp Honeycrisp Apples', 'Sparkling Botanical Lemonade']
+    name: 'Organic Strawberries',
+    category: 'produce',
+    price: 3.99,
+    unit: '12oz',
+    rating: 4.7,
+    image: 'strawberries',
+    description: 'Juicy and sweet, these organic strawberries are perfect for snacking, baking, or adding to yogurt. Grown in the lush fields of California.'
   }
 ];
 
 const testimonials = [
   {
     id: 'test-1',
-    name: 'Clara Jenkins',
-    role: 'Local Chef & Food Blogger',
-    avatar: '👩‍🍳',
-    rating: 5,
-    comment: 'Fresh Basket is my absolute secret weapon. The produce is so remarkably crisp and flavorful that it elevates every single dish I create in my kitchen.'
+    name: 'Sarah Johnson',
+    text: 'Fresh Basket has completely transformed my grocery shopping experience. The quality of the produce is outstanding, and the delivery is always on time. I love supporting local farms and receiving fresh, organic products at my doorstep.',
+    avatar: 'sarah'
   },
   {
     id: 'test-2',
-    name: 'Marcus Vance',
-    role: 'Busy Father of Three',
-    avatar: '👨‍👧‍👦',
-    rating: 5,
-    comment: 'Ordering online takes two minutes and delivery is always on time with produce chilled to perfection. The quality beats traditional supermarkets hands down.'
+    name: 'Michael Chen',
+    text: 'I was skeptical about ordering groceries online, but Fresh Basket has exceeded my expectations. The variety of products is impressive, and the prices are competitive. The customer service team is also very responsive and helpful.',
+    avatar: 'michael'
   },
   {
     id: 'test-3',
-    name: 'Elena Rostova',
-    role: 'Nutritionist & Wellness Coach',
-    avatar: '🥗',
-    rating: 5,
-    comment: 'I love their commitment to local, pasture-raised, and organic goods. Knowing exactly where my food comes from gives me total peace of mind.'
+    name: 'Emily Rodriguez',
+    text: 'As a busy mom, Fresh Basket has been a lifesaver. The convenience of having fresh, organic groceries delivered to my doorstep allows me to spend more time with my family and less time shopping. The quality of the products is top-notch, and I highly recommend it to anyone looking for a hassle-free grocery experience.',
+    avatar: 'emily'
   }
 ];
 
 const faqs = [
   {
-    question: 'How does Fresh Basket delivery work?',
-    answer: 'We deliver fresh groceries right to your doorstep within your chosen 2-hour window. Our delivery vans feature climate-controlled compartments to ensure your perishables stay pristine and cold.'
+    id: 'faq-1',
+    question: 'How do I place an order?',
+    answer: 'Placing an order is easy! Simply browse our website, add the items you want to your cart, and proceed to checkout. You can pay using your credit card, debit card, or PayPal. Once your order is confirmed, we will prepare and deliver your groceries to your doorstep.'
   },
   {
-    question: 'Where do you source your produce and meats?',
-    answer: 'We partner directly with certified organic family farms, sustainable fisheries, and artisan bakeries within a 100-mile radius of our store locations to guarantee peak freshness.'
+    id: 'faq-2',
+    question: 'What payment methods do you accept?',
+    answer: 'We accept various payment methods, including credit cards (Visa, Mastercard, American Express), debit cards, and PayPal. You can choose the payment method that is most convenient for you during the checkout process.'
   },
   {
-    question: 'What is your freshness guarantee?',
-    answer: 'If you are ever unsatisfied with the quality of any item in your order, simply let us know within 48 hours through our app or customer service line for an instant refund or replacement.'
+    id: 'faq-3',
+    question: 'How long does delivery take?',
+    answer: 'Delivery times may vary depending on your location and the time of day you place your order. However, we strive to deliver your groceries within 1-2 business days. You will receive a confirmation email with the estimated delivery time once your order is placed.'
   },
   {
-    question: 'Can I modify or add to my order after placing it?',
-    answer: 'Yes! You can add or remove items from your active order up to 3 hours before your scheduled delivery window directly through your account dashboard.'
+    id: 'faq-4',
+    question: 'Can I modify or cancel my order?',
+    answer: 'If you need to modify or cancel your order, please contact our customer service team as soon as possible. We will do our best to accommodate your request, but please note that once your order has been prepared for delivery, we may not be able to make changes.'
   }
 ];
 
-const storeInfo = {
-  name: 'Fresh Basket Grocery',
-  address: '482 Hawthorne Blvd, Portland, OR 97214',
-  phone: '(503) 555-FARM',
-  email: 'hello@freshbasketgrocer.com',
-  hours: 'Mon-Sun: 7:00 AM - 9:00 PM'
-};
+// Export data
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { departments, products, testimonials, faqs };
+}
