@@ -378,3 +378,78 @@ function showToast(msg) {
         toast.classList.remove('show');
     }, 3000);
 }
+
+
+// Checkout Page Logic
+if (document.getElementById('checkout-form')) {
+    const checkoutForm = document.getElementById('checkout-form');
+    const orderItems = document.getElementById('order-items');
+    const subtotalEl = document.getElementById('subtotal');
+    const shippingEl = document.getElementById('shipping');
+    const taxEl = document.getElementById('tax');
+    const totalEl = document.getElementById('total');
+    const placeOrderBtn = document.getElementById('place-order');
+
+    // Render order items
+    function renderOrderItems() {
+        orderItems.innerHTML = '';
+        let subtotal = 0;
+
+        cart.forEach(item => {
+            const product = products.find(p => p.id === item.id);
+            if (product) {
+                const itemTotal = product.price * item.quantity;
+                subtotal += itemTotal;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.name}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td>${item.quantity}</td>
+                    <td>$${itemTotal.toFixed(2)}</td>
+                `;
+                orderItems.appendChild(row);
+            }
+        });
+
+        // Update totals
+        const shipping = 5.00;
+        const tax = subtotal * 0.08;
+        const total = subtotal + shipping + tax;
+
+        subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+        shippingEl.textContent = `$${shipping.toFixed(2)}`;
+        taxEl.textContent = `$${tax.toFixed(2)}`;
+        totalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    // Place order
+    function placeOrder(event) {
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            showToast('Your cart is empty!');
+            return;
+        }
+
+        // Validate form
+        if (!checkoutForm.checkValidity()) {
+            showToast('Please fill in all required fields.');
+            return;
+        }
+
+        // Simulate order placement
+        showToast('Order placed successfully!');
+        cart = [];
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartBadge();
+        renderOrderItems();
+        checkoutForm.reset();
+    }
+
+    // Event listeners
+    placeOrderBtn.addEventListener('click', placeOrder);
+
+    // Initial render
+    renderOrderItems();
+}

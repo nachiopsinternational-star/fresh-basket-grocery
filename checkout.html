@@ -86,7 +86,19 @@
                         <h3>Order Summary</h3>
                         <div id="order-summary" class="card">
                             <div class="card-body">
-                                <p>Your cart is empty.</p>
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th>Quantity</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="order-items">
+                                        <!-- Order items will be inserted here -->
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                         <div class="card">
@@ -106,6 +118,32 @@
                                 <div class="cart-total">
                                     <span>Total:</span>
                                     <span id="total">$5.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Delivery Date</h4>
+                                <div class="form-row">
+                                    <label for="delivery-date">Select a delivery date</label>
+                                    <input type="date" id="delivery-date" name="delivery-date" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Payment Method</h4>
+                                <div class="form-row">
+                                    <label for="card-number">Card Number</label>
+                                    <input type="text" id="card-number" name="card-number" required>
+                                </div>
+                                <div class="form-row">
+                                    <label for="expiry-date">Expiry Date</label>
+                                    <input type="text" id="expiry-date" name="expiry-date" required>
+                                </div>
+                                <div class="form-row">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" name="cvv" required>
                                 </div>
                             </div>
                         </div>
@@ -166,43 +204,12 @@
                 <span>Subtotal:</span>
                 <span>$0.00</span>
             </div>
-            <a href="checkout.html" class="btn btn-primary">Checkout</a>
+            <button id="checkout-btn" class="btn btn-primary">Checkout</button>
         </div>
     </div>
 
     <div class="toast" id="toast">
-        <p>Message here</p>
+        <p id="toast-message"></p>
     </div>
-
-    <div class="modal" id="order-confirmation">
-        <div class="modal-content">
-            <div class="modal-head">
-                <h3>Order Confirmation</h3>
-                <button class="icon-btn" aria-label="Close modal">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <p>Thank you for your order! Your order has been placed successfully.</p>
-                <p>Order ID: <span id="order-id"></span></p>
-            </div>
-            <div class="modal-foot">
-                <a href="index.html" class="btn btn-primary">Continue Shopping</a>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Checkout form submission
-        document.getElementById('checkout-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            // Form validation logic here
-            showToast('Order placed successfully!');
-            document.getElementById('order-confirmation').style.display = 'block';
-        });
-    </script>
 </body>
 </html>
