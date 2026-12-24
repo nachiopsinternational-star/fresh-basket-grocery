@@ -120,3 +120,64 @@ if (document.readyState === 'loading') {
 } else {
     initApp();
 }
+
+// Shop Page Functions
+
+// DOM Elements for Shop Page
+const filterChips = document.querySelectorAll('.filter-chips .tag');
+const priceRange = document.getElementById('price-range');
+const priceValue = document.getElementById('price-value');
+const sortSelect = document.getElementById('sort');
+
+// Event Listeners for Shop Page
+filterChips.forEach(chip => {
+    chip.addEventListener('click', function() {
+        filterChips.forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        filterProducts();
+    });
+});
+
+priceRange.addEventListener('input', function() {
+    priceValue.textContent = `$${this.value}+`;
+    filterProducts();
+});
+
+sortSelect.addEventListener('change', filterProducts);
+
+// Filter and Sort Products
+function filterProducts() {
+    const activeFilter = document.querySelector('.filter-chips .tag.active').dataset.filter;
+    const priceMax = parseInt(priceRange.value);
+    const sortValue = sortSelect.value;
+
+    let filteredProducts = products.filter(product => {
+        const matchesFilter = activeFilter === 'all' || product.category === activeFilter;
+        const matchesPrice = product.price <= priceMax;
+        return matchesFilter && matchesPrice;
+    });
+
+    // Sort products
+    filteredProducts.sort((a, b) => {
+        switch(sortValue) {
+            case 'name-asc': return a.name.localeCompare(b.name);
+            case 'name-desc': return b.name.localeCompare(a.name);
+            case 'price-asc': return a.price - b.price;
+            case 'price-desc': return b.price - a.price;
+            case 'rating': return b.rating - a.rating;
+            default: return 0;
+        }
+    });
+
+    renderProductCards(filteredProducts);
+}
+
+// Initialize Shop Page
+function initShop() {
+    // Initial render of all products
+    renderProductCards(products);
+}
+
+// Call init functions
+initUI();
+initShop();

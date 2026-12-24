@@ -169,24 +169,36 @@
         document.addEventListener('DOMContentLoaded', function() {
             // Render product cards
             const productGrid = document.getElementById('product-grid');
-            
+
+            // Function to render stars based on rating
+            function renderStars(rating) {
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= rating) {
+                        stars += '<span class="star filled">★</span>';
+                    } else {
+                        stars += '<span class="star">☆</span>';
+                    }
+                }
+                return stars;
+            }
+
             // Function to render product cards
             function renderProductCards(products) {
                 productGrid.innerHTML = '';
-                
                 products.forEach(product => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
+                    const productCard = document.createElement('div');
+                    productCard.className = 'card';
+                    productCard.innerHTML = `
                         <div class="card-media">
                             <img src="${product.image}" alt="${product.name}">
                         </div>
                         <div class="card-body">
                             <h3>${product.name}</h3>
+                            <div class="rating">
+                                ${renderStars(product.rating)}
+                            </div>
                             <p class="price">$${product.price.toFixed(2)}</p>
-                            <p class="rating">
-                                ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
-                            </p>
                             <p>${product.description}</p>
                         </div>
                         <div class="card-foot">
@@ -194,137 +206,12 @@
                             <button class="btn btn-ghost quick-view" data-id="${product.id}">Quick View</button>
                         </div>
                     `;
-                    productGrid.appendChild(card);
+                    productGrid.appendChild(productCard);
                 });
             }
-            
-            // Initial render
+
+            // Initial render of all products
             renderProductCards(products);
-            
-            // Filter products by category
-            const filterChips = document.querySelectorAll('.filter-chips .tag');
-            filterChips.forEach(chip => {
-                chip.addEventListener('click', function() {
-                    filterChips.forEach(c => c.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    const filter = this.getAttribute('data-filter');
-                    let filteredProducts;
-                    
-                    if (filter === 'all') {
-                        filteredProducts = products;
-                    } else {
-                        filteredProducts = products.filter(product => product.category === filter);
-                    }
-                    
-                    renderProductCards(filteredProducts);
-                });
-            });
-            
-            // Search products
-            const searchInput = document.querySelector('.search-form input');
-            searchInput.addEventListener('input', function() {
-                const searchTerm = this.value.toLowerCase();
-                const filteredProducts = products.filter(product =>
-                    product.name.toLowerCase().includes(searchTerm) ||
-                    product.description.toLowerCase().includes(searchTerm)
-                );
-                renderProductCards(filteredProducts);
-            });
-            
-            // Sort products
-            const sortSelect = document.getElementById('sort');
-            sortSelect.addEventListener('change', function() {
-                const sortBy = this.value;
-                let sortedProducts;
-                
-                switch (sortBy) {
-                    case 'name-asc':
-                        sortedProducts = [...products].sort((a, b) => a.name.localeCompare(b.name));
-                        break;
-                    case 'name-desc':
-                        sortedProducts = [...products].sort((a, b) => b.name.localeCompare(a.name));
-                        break;
-                    case 'price-asc':
-                        sortedProducts = [...products].sort((a, b) => a.price - b.price);
-                        break;
-                    case 'price-desc':
-                        sortedProducts = [...products].sort((a, b) => b.price - a.price);
-                        break;
-                    case 'rating':
-                        sortedProducts = [...products].sort((a, b) => b.rating - a.rating);
-                        break;
-                    default:
-                        sortedProducts = products;
-                }
-                
-                renderProductCards(sortedProducts);
-            });
-            
-            // Add to cart
-            productGrid.addEventListener('click', function(e) {
-                if (e.target.classList.contains('add-to-cart')) {
-                    const productId = parseInt(e.target.getAttribute('data-id'));
-                    const product = products.find(p => p.id === productId);
-                    
-                    // Add to cart logic here
-                    console.log(`Added ${product.name} to cart`);
-                    
-                    // Show toast message
-                    const toast = document.getElementById('toast');
-                    const toastMessage = document.getElementById('toast-message');
-                    toastMessage.textContent = `${product.name} added to cart`;
-                    toast.classList.add('show');
-                    setTimeout(() => {
-                        toast.classList.remove('show');
-                    }, 3000);
-                }
-            });
-            
-            // Quick view modal
-            const quickViewModal = document.getElementById('quick-view-modal');
-            const quickViewContent = document.querySelector('.quick-view-content');
-            const overlay = document.getElementById('overlay');
-            
-            productGrid.addEventListener('click', function(e) {
-                if (e.target.classList.contains('quick-view')) {
-                    const productId = parseInt(e.target.getAttribute('data-id'));
-                    const product = products.find(p => p.id === productId);
-                    
-                    quickViewContent.innerHTML = `
-                        <div class="card-media">
-                            <img src="${product.image}" alt="${product.name}">
-                        </div>
-                        <div class="card-body">
-                            <h3>${product.name}</h3>
-                            <p class="price">$${product.price.toFixed(2)}</p>
-                            <p class="rating">
-                                ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
-                            </p>
-                            <p>${product.description}</p>
-                        </div>
-                        <div class="card-foot">
-                            <button class="btn btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
-                        </div>
-                    `;
-                    
-                    quickViewModal.classList.add('show');
-                    overlay.classList.add('show');
-                }
-            });
-            
-            // Close quick view modal
-            const closeQuickViewBtn = document.querySelector('#quick-view-modal .icon-btn');
-            closeQuickViewBtn.addEventListener('click', function() {
-                quickViewModal.classList.remove('show');
-                overlay.classList.remove('show');
-            });
-            
-            // Close quick view modal when clicking on overlay
-            overlay.addEventListener('click', function() {
-                quickViewModal.classList.remove('show');
-                overlay.classList.remove('show');
-            });
         });
     </script>
 </body>
