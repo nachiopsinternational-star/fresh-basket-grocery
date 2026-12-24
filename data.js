@@ -1,7 +1,7 @@
 // Fresh Basket Data - 10/10 Standard
 
 const departments = [
-  { id: 'produce', name: 'Produce', icon: '🍎', description: 'Farm-fresh organic fruits and crisp vegetables delivered daily.' },
+  { id: 'produce', name: 'Produce', icon: '🍏', description: 'Farm-fresh organic fruits and crisp vegetables delivered daily.' },
   { id: 'dairy-eggs', name: 'Dairy & Eggs', icon: '🥛', description: 'Wholesome milk, artisanal cheeses, and pasture-raised eggs.' },
   { id: 'bakery', name: 'Bakery', icon: '🍞', description: 'Freshly baked artisan breads, pastries, and sweet treats.' },
   { id: 'meat', name: 'Meat & Seafood', icon: '🥩', description: 'Responsibly sourced premium cuts and fresh catch of the day.' },
@@ -210,95 +210,46 @@ const products = [
     unit: '16oz bottle',
     rating: 4.6,
     image: 'kombucha',
-    description: 'Fermented live culture tea infused with organic tart raspberries and fragrant hibiscus flowers. Tangy, lightly fizzy, and packed with gut-friendly probiotics.'
+    description: 'Fermented live culture tea infused with organic tart raspberries and fragrant hibiscus flowers. Supports digestive wellness while providing a tangy, sparkling punch.'
   },
   {
     id: 'prod-21',
-    name: 'Artisan Sourdough Bread',
-    category: 'bakery',
-    price: 4.99,
-    unit: 'loaf',
+    name: 'Extra Virgin Greek Olive Oil',
+    category: 'pantry',
+    price: 11.99,
+    unit: '750ml',
     rating: 4.9,
-    image: 'sourdough',
-    description: 'Fermented slowly over 24 hours using our signature wild starter to create a blistered crust and airy crumb. Perfect for sandwiches or toasted with butter.'
+    image: 'oil',
+    description: 'Cold-pressed from Koroneiki olives harvested in the sun-drenched hills of Messenia. Rich, fruity, and peppery finish that elevates dressings and roasting pans.'
   },
   {
     id: 'prod-22',
-    name: 'Whole Grain Multiseed Bread',
-    category: 'bakery',
+    name: 'Himalayan Pink Salt Crystals',
+    category: 'pantry',
     price: 3.99,
-    unit: 'loaf',
-    rating: 4.7,
-    image: 'multiseed-bread',
-    description: 'Packed with organic sprouted wheat, nutrient-rich flax, chia, and sunflower seeds. Provides long-lasting energy and robust nutty flavor for wholesome sandwiches.'
+    unit: '16oz grinder',
+    rating: 4.8,
+    image: 'salt',
+    description: 'Hand-mined from ancient sea salt deposits untouched by modern pollutants. Essential mineral seasoning for every home cook and professional chef.'
   },
   {
     id: 'prod-23',
-    name: 'Organic Blueberries',
-    category: 'produce',
-    price: 4.99,
-    unit: '12oz',
-    rating: 4.8,
-    image: 'blueberries',
-    description: 'Hand-picked from organic farms in the Pacific Northwest, featuring a perfect balance of sweetness and tartness. Ideal for snacking, baking, or adding to yogurt.'
+    name: 'Aged Balsamic Vinegar of Modena',
+    category: 'pantry',
+    price: 9.99,
+    unit: '8.5oz',
+    rating: 4.9,
+    image: 'balsamic',
+    description: 'Matured in wooden casks in northern Italy for a syrupy texture and complex sweet-tart profile. Drizzle over ripe strawberries, caprese salads, or grilled parmesan.'
   },
   {
     id: 'prod-24',
-    name: 'Organic Strawberries',
-    category: 'produce',
-    price: 3.99,
-    unit: '12oz',
-    rating: 4.7,
-    image: 'strawberries',
-    description: 'Juicy and sweet, these organic strawberries are perfect for snacking, baking, or adding to yogurt. Grown in the lush fields of California.'
+    name: 'Organic Wildflower Honey',
+    category: 'pantry',
+    price: 7.49,
+    unit: '16oz jar',
+    rating: 5.0,
+    image: 'honey',
+    description: 'Raw and unfiltered honey harvested from wildflower meadows by ethical regional apiaries. Imparts floral sweetness to teas, marinades, and morning yogurt bowls.'
   }
 ];
-
-const testimonials = [
-  {
-    id: 'test-1',
-    name: 'Sarah Johnson',
-    text: 'Fresh Basket has completely transformed my grocery shopping experience. The quality of the produce is outstanding, and the delivery is always on time. I love supporting local farms and receiving fresh, organic products at my doorstep.',
-    avatar: 'sarah'
-  },
-  {
-    id: 'test-2',
-    name: 'Michael Chen',
-    text: 'I was skeptical about ordering groceries online, but Fresh Basket has exceeded my expectations. The variety of products is impressive, and the prices are competitive. The customer service team is also very responsive and helpful.',
-    avatar: 'michael'
-  },
-  {
-    id: 'test-3',
-    name: 'Emily Rodriguez',
-    text: 'As a busy mom, Fresh Basket has been a lifesaver. The convenience of having fresh, organic groceries delivered to my doorstep allows me to spend more time with my family and less time shopping. The quality of the products is top-notch, and I highly recommend it to anyone looking for a hassle-free grocery experience.',
-    avatar: 'emily'
-  }
-];
-
-const faqs = [
-  {
-    id: 'faq-1',
-    question: 'How do I place an order?',
-    answer: 'Placing an order is easy! Simply browse our website, add the items you want to your cart, and proceed to checkout. You can pay using your credit card, debit card, or PayPal. Once your order is confirmed, we will prepare and deliver your groceries to your doorstep.'
-  },
-  {
-    id: 'faq-2',
-    question: 'What payment methods do you accept?',
-    answer: 'We accept various payment methods, including credit cards (Visa, Mastercard, American Express), debit cards, and PayPal. You can choose the payment method that is most convenient for you during the checkout process.'
-  },
-  {
-    id: 'faq-3',
-    question: 'How long does delivery take?',
-    answer: 'Delivery times may vary depending on your location and the time of day you place your order. However, we strive to deliver your groceries within 1-2 business days. You will receive a confirmation email with the estimated delivery time once your order is placed.'
-  },
-  {
-    id: 'faq-4',
-    question: 'Can I modify or cancel my order?',
-    answer: 'If you need to modify or cancel your order, please contact our customer service team as soon as possible. We will do our best to accommodate your request, but please note that once your order has been prepared for delivery, we may not be able to make changes.'
-  }
-];
-
-// Export data
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { departments, products, testimonials, faqs };
-}
