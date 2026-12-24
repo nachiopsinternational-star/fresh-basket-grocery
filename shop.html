@@ -16,41 +16,50 @@
                 <span class="brand-mark">FB</span>
                 <span class="brand-name">Fresh Basket</span>
             </a>
-            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
-            <nav class="nav">
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <button class="icon-btn" aria-label="Search">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </button>
-                    <button class="icon-btn" aria-label="Cart">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        <span class="badge">0</span>
-                    </button>
-                </div>
-            </nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-toggle-btn" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="cart-toggle-btn" aria-label="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge">0</span>
+                </button>
+            </div>
+            <button class="nav-toggle" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </div>
     </header>
 
     <main>
         <section class="section">
             <div class="container">
-                <h1 class="section-head">Shop Our Products</h1>
+                <div class="section-head">
+                    <span class="eyebrow">Artisanal Marketplace</span>
+                    <h1>Browse All 24 Farm-Fresh Products</h1>
+                    <p class="lead">Directly sourced from local regenerative farms and trusted artisan makers.</p>
+                </div>
+                
                 <div class="filter-bar">
-                    <div class="filter-chips">
-                        <button class="tag active" data-filter="all">All</button>
+                    <div class="filter-chips" id="filter-chips">
+                        <button class="tag active" data-filter="all">All Departments</button>
                         <button class="tag" data-filter="produce">Produce</button>
                         <button class="tag" data-filter="dairy-eggs">Dairy & Eggs</button>
                         <button class="tag" data-filter="bakery">Bakery</button>
@@ -62,24 +71,31 @@
                     </div>
                     <div class="filter-controls">
                         <div class="field">
-                            <label for="price-range">Price Range</label>
-                            <input type="range" id="price-range" min="0" max="20" step="1" value="20">
-                            <span id="price-value">$20+</span>
+                            <label for="price-range">Max Price: <span id="price-value">$25</span></label>
+                            <input type="range" id="price-range" min="2" max="25" step="1" value="25">
                         </div>
                         <div class="field">
                             <label for="sort">Sort By</label>
                             <select id="sort">
+                                <option value="featured">Featured</option>
                                 <option value="name-asc">Name (A-Z)</option>
                                 <option value="name-desc">Name (Z-A)</option>
-                                <option value="price-asc">Price (Low-High)</option>
-                                <option value="price-desc">Price (High-Low)</option>
-                                <option value="rating">Rating</option>
+                                <option value="price-asc">Price (Low to High)</option>
+                                <option value="price-desc">Price (High to Low)</option>
+                                <option value="rating">Highest Rated</option>
                             </select>
                         </div>
                     </div>
                 </div>
+
                 <div class="grid grid-4" id="product-grid">
-                    <!-- Product cards will be inserted here by JavaScript -->
+                    <!-- Product cards rendered dynamically by app.js -->
+                </div>
+
+                <div id="no-results" class="hidden" style="text-align: center; padding: 4rem 1rem;">
+                    <h3>No matching groceries found</h3>
+                    <p>Try adjusting your search query, filter department, or price range.</p>
+                    <button class="btn btn-primary" id="reset-filters" style="margin-top: 1rem;">Reset All Filters</button>
                 </div>
             </div>
         </section>
@@ -90,7 +106,7 @@
             <div class="footer-grid">
                 <div class="footer-section">
                     <h3>Fresh Basket</h3>
-                    <p>Your neighborhood market, delivered fresh.</p>
+                    <p>Your neighborhood market, delivered fresh daily with sustainable packaging.</p>
                 </div>
                 <div class="footer-section">
                     <h3>Quick Links</h3>
@@ -103,26 +119,26 @@
                 </div>
                 <div class="footer-section">
                     <h3>Contact Us</h3>
-                    <p>123 Main Street, Portland, OR 97201</p>
-                    <p>(503) 123-4567</p>
-                    <p>info@freshbasket.com</p>
+                    <p>123 Green Valley Road, Portland, OR 97201</p>
+                    <p>(503) 555-FARM</p>
+                    <p>hello@freshbasket.com</p>
                 </div>
                 <div class="footer-section">
                     <h3>Hours</h3>
-                    <p>Mon-Sat: 8:00 AM - 8:00 PM</p>
-                    <p>Sun: 9:00 AM - 7:00 PM</p>
+                    <p>Mon - Sat: 7:00 AM - 9:00 PM</p>
+                    <p>Sun: 8:00 AM - 8:00 PM</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
+                <p>&copy; 2024 Fresh Basket Grocers Inc. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <div class="drawer" id="cart-drawer">
         <div class="drawer-head">
-            <h2>Your Cart</h2>
-            <button class="icon-btn" aria-label="Close cart">
+            <h2>Your Grocery Basket</h2>
+            <button class="icon-btn" id="close-cart" aria-label="Close cart">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -131,7 +147,7 @@
         </div>
         <div class="drawer-body">
             <div id="cart-items">
-                <!-- Cart items will be inserted here by JavaScript -->
+                <!-- Cart items populated via JS -->
             </div>
         </div>
         <div class="drawer-foot">
@@ -139,80 +155,12 @@
                 <p>Subtotal: <span id="cart-subtotal">$0.00</span></p>
             </div>
             <div class="cart-actions">
-                <a href="checkout.html" class="btn btn-primary">Checkout</a>
-                <button class="btn btn-ghost" id="continue-shopping">Continue Shopping</button>
+                <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center;">Proceed to Checkout</a>
             </div>
         </div>
-    </div>
-
-    <div class="toast" id="toast">
-        <p id="toast-message"></p>
     </div>
 
     <div class="overlay" id="overlay"></div>
-
-    <div class="modal" id="quick-view-modal">
-        <div class="modal-content">
-            <button class="icon-btn" aria-label="Close quick view">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            <div class="quick-view-content">
-                <!-- Quick view content will be inserted here by JavaScript -->
-            </div>
-        </div>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Render product cards
-            const productGrid = document.getElementById('product-grid');
-
-            // Function to render stars based on rating
-            function renderStars(rating) {
-                let stars = '';
-                for (let i = 1; i <= 5; i++) {
-                    if (i <= rating) {
-                        stars += '<span class="star filled">★</span>';
-                    } else {
-                        stars += '<span class="star">☆</span>';
-                    }
-                }
-                return stars;
-            }
-
-            // Function to render product cards
-            function renderProductCards(products) {
-                productGrid.innerHTML = '';
-                products.forEach(product => {
-                    const productCard = document.createElement('div');
-                    productCard.className = 'card';
-                    productCard.innerHTML = `
-                        <div class="card-media">
-                            <img src="${product.image}" alt="${product.name}">
-                        </div>
-                        <div class="card-body">
-                            <h3>${product.name}</h3>
-                            <div class="rating">
-                                ${renderStars(product.rating)}
-                            </div>
-                            <p class="price">$${product.price.toFixed(2)}</p>
-                            <p>${product.description}</p>
-                        </div>
-                        <div class="card-foot">
-                            <button class="btn btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
-                            <button class="btn btn-ghost quick-view" data-id="${product.id}">Quick View</button>
-                        </div>
-                    `;
-                    productGrid.appendChild(productCard);
-                });
-            }
-
-            // Initial render of all products
-            renderProductCards(products);
-        });
-    </script>
+    <div class="toast" id="toast"><p id="toast-message"></p></div>
 </body>
 </html>
