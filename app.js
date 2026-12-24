@@ -112,6 +112,179 @@ function bindEvents() {
     });
     
     // Initialize cart from localStorage
+function initCart() {
+    const savedCart = localStorage.getItem('freshBasketCart');
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        updateCartBadge();
+        updateCartUI();
+    }
+}
+
+// Save cart to localStorage
+function saveCart() {
+    localStorage.setItem('freshBasketCart', JSON.stringify(cart));
+}
+
+// Update cart badge
+function updateCartBadge() {
+    const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+    cartBadge.textContent = itemCount;
+}
+
+// Add to cart
+function addToCart(productId) {
+    const product = window.FRESH_DATA.products.find(p => p.id === productId);
+    if (!product) return;
+    
+    const existingItem = cart.find(item => item.id === productId);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+    
+    saveCart();
+    updateCartBadge();
+    updateCartUI();
+    showToast(`${product.name} added to cart`);
+}
+
+// Remove from cart
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    updateCartBadge();
+    updateCartUI();
+    showToast('Item removed from cart');
+}
+
+// Update quantity
+function updateQuantity(productId, quantity) {
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+        item.quantity = Math.max(1, quantity);
+        saveCart();
+        updateCartUI();
+    }
+}
+
+// Update cart UI
+function updateCartUI() {
+    const cartItemsContainer = cartDrawer.querySelector('.cart-items');
+    const cartEmpty = cartDrawer.querySelector('.cart-empty');
+    const subtotalAmount = cartDrawer.querySelector('.subtotal-amount');
+    
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '';
+        cartEmpty.style.display = 'block';
+        subtotalAmount.textContent = '$0.00';
+        return;
+    }
+    
+    cartEmpty.style.display = 'none';
+    cartItemsContainer.innerHTML = cart.map(item => {
+        const totalPrice = (item.price * item.quantity).toFixed(2);
+        return `
+            <div class="cart-item" data-id="${item.id}">
+                <div class="cart-item-info">
+                    <h3>${item.name}</h3>
+                    <p class="price">$${item.price.toFixed(2)} / ${item.unit}</p>
+                </div>
+                <div class="cart-item-actions">
+                    <div class="quantity-control">
+                        <button class="btn btn-sm" aria-label="Decrease quantity">-</button>
+                        <span class="quantity">${item.quantity}</span>
+                        <button class="btn btn-sm" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" aria-label="Remove from cart">Remove</button>
+                </div>
+                <div class="cart-item-total">$${totalPrice}</div>
+            </div>
+        `;
+    }).join('');
+    
+    // Calculate subtotal
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    subtotalAmount.textContent = `$${subtotal.toFixed(2)}`;
+    
+    // Add event listeners to quantity controls
+    cartItemsContainer.querySelectorAll('.quantity-control').forEach(control => {
+        const itemId = control.closest('.cart-item').dataset.id;
+        const decreaseBtn = control.querySelector('button:first-child');
+        const increaseBtn = control.querySelector('button:last-child');
+        
+        decreaseBtn.addEventListener('click', () => {
+            const quantitySpan = control.querySelector('.quantity');
+            let quantity = parseInt(quantitySpan.textContent);
+            quantity = Math.max(1, quantity - 1);
+            quantitySpan.textContent = quantity;
+            updateQuantity(itemId, quantity);
+        });
+        
+        increaseBtn.addEventListener('click', () => {
+            const quantitySpan = control.querySelector('.quantity');
+            let quantity = parseInt(quantitySpan.textContent);
+            quantity += 1;
+            quantitySpan.textContent = quantity;
+            updateQuantity(itemId, quantity);
+        });
+    });
+    
+    // Add event listeners to remove buttons
+    cartItemsContainer.querySelectorAll('.btn-ghost').forEach(button => {
+        const itemId = button.closest('.cart-item').dataset.id;
+        button.addEventListener('click', () => {
+            removeFromCart(itemId);
+        });
+    });
+}
+
+// Show toast message
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    toastContainer.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+// Initialize scroll reveal
+function initScrollReveal() {
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// Initialize app
+function initApp() {
+    initUI();
+    bindEvents();
+    initCart();
+    initScrollReveal();
+}
+
+// Run when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
+
     initCart();
     
     // Scroll reveal
