@@ -114,13 +114,6 @@ function initApp() {
     });
 }
 
-// Initialize app when DOM is loaded
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initApp);
-} else {
-    initApp();
-}
-
 // Shop Page Functions
 
 // DOM Elements for Shop Page
@@ -150,13 +143,13 @@ function filterProducts() {
     const activeFilter = document.querySelector('.filter-chips .tag.active').dataset.filter;
     const priceMax = parseInt(priceRange.value);
     const sortValue = sortSelect.value;
-
+    
     let filteredProducts = products.filter(product => {
         const matchesFilter = activeFilter === 'all' || product.category === activeFilter;
         const matchesPrice = product.price <= priceMax;
         return matchesFilter && matchesPrice;
     });
-
+    
     // Sort products
     filteredProducts.sort((a, b) => {
         switch(sortValue) {
@@ -168,7 +161,7 @@ function filterProducts() {
             default: return 0;
         }
     });
-
+    
     renderProductCards(filteredProducts);
 }
 
@@ -178,6 +171,68 @@ function initShop() {
     renderProductCards(products);
 }
 
+// Cart Management
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function updateCartBadge() {
+    const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+    cartBadge.textContent = itemCount;
+    cartBadge.style.display = itemCount > 0 ? 'block' : 'none';
+}
+
+function addToCart(productId, quantity = 1) {
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        existingItem.quantity += quantity;
+    } else {
+        const product = products.find(p => p.id === productId);
+        cart.push({ ...product, quantity });
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadge();
+    showToast(`${quantity} item${quantity > 1 ? 's' : ''} added to cart`);
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadge();
+    showToast('Item removed from cart');
+}
+
+function updateCartItemQuantity(productId, newQuantity) {
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+        item.quantity = newQuantity;
+        if (item.quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+        }
+    }
+}
+
+function showToast(message) {
+    const toastMessage = document.getElementById('toast-message');
+    toastMessage.textContent = message;
+    toastContainer.classList.add('show');
+    
+    setTimeout(() => {
+        toastContainer.classList.remove('show');
+    }, 3000);
+}
+
+// Initialize app when DOM is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
+
 // Call init functions
 initUI();
 initShop();
+updateCartBadge();
