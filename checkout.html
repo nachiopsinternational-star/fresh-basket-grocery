@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Fresh Basket</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="brand.css">
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">FB</span>
+                <span class="brand-name">Fresh Basket</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="icon-btn" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" aria-label="Cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="badge">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h2 class="section-head">Checkout</h2>
+                <div class="grid grid-2">
+                    <div>
+                        <h3>Order Summary</h3>
+                        <div id="cart-items"></div>
+                        <div class="field">
+                            <label for="delivery-note">Delivery Note</label>
+                            <textarea id="delivery-note" rows="3"></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Delivery Slot</label>
+                            <div class="radio-group">
+                                <label>
+                                    <input type="radio" name="delivery-slot" value="morning" checked>
+                                    Morning (8:00 AM - 12:00 PM)
+                                </label>
+                                <label>
+                                    <input type="radio" name="delivery-slot" value="afternoon">
+                                    Afternoon (12:00 PM - 4:00 PM)
+                                </label>
+                                <label>
+                                    <input type="radio" name="delivery-slot" value="evening">
+                                    Evening (4:00 PM - 8:00 PM)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Delivery Address</h3>
+                        <form id="address-form">
+                            <div class="field">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="street">Street Address</label>
+                                <input type="text" id="street" required>
+                            </div>
+                            <div class="field">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="field">
+                                <label for="zip">ZIP Code</label>
+                                <input type="text" id="zip" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Place Order</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Fresh Basket</h3>
+                    <p>Your neighborhood market, delivered fresh.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <address>
+                        123 Main Street<br>
+                        Portland, OR 97201<br>
+                        <a href="tel:(503)123-4567">(503) 123-4567</a><br>
+                        <a href="mailto:info@freshbasket.com">info@freshbasket.com</a>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="drawer" id="cart-drawer">
+        <div class="drawer-head">
+            <h3>Your Cart</h3>
+            <button class="icon-btn" aria-label="Close cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-body">
+            <div id="drawer-cart-items"></div>
+        </div>
+        <div class="drawer-foot">
+            <div class="field">
+                <label for="drawer-delivery-note">Delivery Note</label>
+                <textarea id="drawer-delivery-note" rows="3"></textarea>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <span>Subtotal</span>
+                    <span id="drawer-subtotal">$0.00</span>
+                </div>
+            </div>
+            <a href="checkout.html" class="btn btn-primary">Checkout</a>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <p id="toast-message"></p>
+        </div>
+    </div>
+
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="modal-head">
+                <h3>Order Confirmation</h3>
+                <button class="icon-btn" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for your order! Your order has been placed successfully.</p>
+                <p>We will deliver your items to the address you provided.</p>
+            </div>
+            <div class="modal-foot">
+                <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load cart items
+            const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsContainer = document.getElementById('cart-items');
+            const drawerCartItemsContainer = document.getElementById('drawer-cart-items');
+            let subtotal = 0;
+
+            if (cartItems.length === 0) {
+                cartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+                drawerCartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+            } else {
+                cartItems.forEach(item => {
+                    const product = window.FRESH_DATA.products.find(p => p.id === item.id);
+                    if (product) {
+                        const itemTotal = product.price * item.quantity;
+                        subtotal += itemTotal;
+
+                        const cartItemHTML = `
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4>${product.name}</h4>
+                                    <p>Price: $${product.price.toFixed(2)} per ${product.unit}</p>
+                                    <p>Quantity: ${item.quantity}</p>
+                                    <p>Total: $${itemTotal.toFixed(2)}</p>
+                                </div>
+                            </div>
+                        `;
+
+                        cartItemsContainer.innerHTML += cartItemHTML;
+                        drawerCartItemsContainer.innerHTML += cartItemHTML;
+                    }
+                });
+            }
+
+            // Update subtotal
+            document.getElementById('drawer-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+
+            // Handle form submission
+            const addressForm = document.getElementById('address-form');
+            addressForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validate form
+                if (addressForm.checkValidity()) {
+                    // Store order in localStorage
+                    const order = {
+                        items: cartItems,
+                        deliveryNote: document.getElementById('delivery-note').value,
+                        deliverySlot: document.querySelector('input[name="delivery-slot"]:checked').value,
+                        address: {
+                            name: document.getElementById('name').value,
+                            street: document.getElementById('street').value,
+                            city: document.getElementById('city').value,
+                            zip: document.getElementById('zip').value,
+                            phone: document.getElementById('phone').value
+                        },
+                        date: new Date().toISOString()
+                    };
+
+                    localStorage.setItem('order', JSON.stringify(order));
+                    localStorage.removeItem('cart');
+
+                    // Show confirmation modal
+                    document.getElementById('confirmation-modal').style.display = 'flex';
+                } else {
+                    // Show toast for validation error
+                    showToast('Please fill in all required fields.');
+                }
+            });
+
+            // Close modal
+            document.querySelector('#confirmation-modal .icon-btn').addEventListener('click', function() {
+                document.getElementById('confirmation-modal').style.display = 'none';
+            });
+
+            // Show toast function
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-message').textContent = message;
+                toast.style.display = 'block';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
