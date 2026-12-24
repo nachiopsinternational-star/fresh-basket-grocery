@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Fresh Basket</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="brand.css">
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">FB</span>
+                <span class="brand-name">Fresh Basket</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="icon-btn" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" aria-label="Cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="badge">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h2 class="section-head">Contact Us</h2>
+                <div class="grid grid-2">
+                    <div>
+                        <h3>Get in Touch</h3>
+                        <form id="contact-form" class="form">
+                            <div class="form-row">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-row">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3>Store Information</h3>
+                        <div class="card">
+                            <div class="card-body">
+                                <p><strong>Address:</strong> 123 Main Street, Portland, OR 97201</p>
+                                <p><strong>Phone:</strong> (503) 123-4567</p>
+                                <p><strong>Email:</strong> info@freshbasket.com</p>
+                                <p><strong>Hours:</strong> Mon-Sat: 8:00 AM - 8:00 PM, Sun: 9:00 AM - 7:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="map-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+                                <rect width="400" height="300" fill="#E67E22" />
+                                <text x="200" y="150" font-family="Arial" font-size="24" fill="white" text-anchor="middle">Map Placeholder</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt">
+            <div class="container">
+                <h2 class="section-head">Newsletter Signup</h2>
+                <p class="lead">Stay updated with our latest offers and news by subscribing to our newsletter.</p>
+                <form id="newsletter-form" class="form">
+                    <div class="form-row">
+                        <input type="email" id="newsletter-email" name="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand">
+                        <span class="brand-mark">FB</span>
+                        <span class="brand-name">Fresh Basket</span>
+                    </a>
+                    <p>Your neighborhood market, delivered fresh.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact Us</h3>
+                    <p>123 Main Street, Portland, OR 97201</p>
+                    <p>(503) 123-4567</p>
+                    <p>info@freshbasket.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="drawer" id="cart-drawer">
+        <div class="drawer-head">
+            <h3>Your Cart</h3>
+            <button class="icon-btn" aria-label="Close cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-body">
+            <p>Your cart is empty.</p>
+        </div>
+        <div class="drawer-foot">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span>$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary">Checkout</a>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <p>Message here</p>
+    </div>
+
+    <script>
+        // Form validation and submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Form validation logic here
+            showToast('Message sent successfully!');
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Form validation logic here
+            showToast('Subscribed successfully!');
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
