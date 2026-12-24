@@ -456,3 +456,150 @@ if (document.readyState === 'loading') {
 } else {
     initApp();
 }
+
+
+// Contact form submission
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (this.checkValidity()) {
+            showToast('Message sent successfully!');
+            this.reset();
+        }
+    });
+}
+
+// Newsletter form submission
+const newsletterForm = document.getElementById('newsletter-form');
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (this.checkValidity()) {
+            showToast('Thank you for subscribing!');
+            this.reset();
+        }
+    });
+}
+
+// Checkout form submission
+const checkoutForm = document.getElementById('checkout-form');
+if (checkoutForm) {
+    checkoutForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (this.checkValidity()) {
+            showToast('Order placed successfully!');
+            localStorage.removeItem('cart');
+            window.location.href = 'index.html';
+        }
+    });
+}
+
+// Load cart from localStorage
+function loadCart() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartBadge = document.querySelector('.badge');
+    const cartDrawerBody = document.querySelector('#cart-drawer .drawer-body');
+    const cartDrawerTotal = document.querySelector('#cart-drawer .cart-total span:last-child');
+
+    if (cart.length === 0) {
+        cartBadge.textContent = '0';
+        cartDrawerBody.innerHTML = '<p>Your cart is empty.</p>';
+        cartDrawerTotal.textContent = '$0.00';
+    } else {
+        let totalItems = 0;
+        let subtotal = 0;
+        let cartHTML = '';
+
+        cart.forEach(item => {
+            totalItems += item.quantity;
+            subtotal += item.price * item.quantity;
+            cartHTML += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>Quantity: ${item.quantity}</p>
+                        <p>Price: $${(item.price * item.quantity).toFixed(2)}</p>
+                    </div>
+                    <button class="btn btn-sm btn-ghost" onclick="removeFromCart('${item.id}')">Remove</button>
+                </div>
+            `;
+        });
+
+        cartBadge.textContent = totalItems;
+        cartDrawerBody.innerHTML = cartHTML;
+        cartDrawerTotal.textContent = `$${subtotal.toFixed(2)}`;
+    }
+}
+
+// Remove item from cart
+function removeFromCart(id) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart = cart.filter(item => item.id !== id);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    loadCart();
+    showToast('Item removed from cart');
+}
+
+// Show toast message
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.querySelector('p').textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3000);
+}
+
+// Initialize the app
+function init() {
+    // Load cart
+    loadCart();
+
+    // Mobile menu toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    // Cart drawer toggle
+    const cartButton = document.querySelector('.nav-actions .icon-btn[aria-label="Cart"]');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const closeCartButton = document.querySelector('#cart-drawer .icon-btn[aria-label="Close cart"]');
+
+    if (cartButton && cartDrawer && closeCartButton) {
+        cartButton.addEventListener('click', function() {
+            cartDrawer.classList.add('active');
+        });
+
+        closeCartButton.addEventListener('click', function() {
+            cartDrawer.classList.remove('active');
+        });
+    }
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealCallback = function(entries, observer) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    };
+
+    const revealObserver = new IntersectionObserver(revealCallback, {
+        threshold: 0.1
+    });
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+}
+
+// DOMContentLoaded event listener
+document.addEventListener('DOMContentLoaded', init);

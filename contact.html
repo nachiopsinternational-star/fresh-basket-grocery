@@ -11,7 +11,7 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="container">
+        <div class="nav container">
             <a href="index.html" class="brand">
                 <span class="brand-mark">FB</span>
                 <span class="brand-name">Fresh Basket</span>
@@ -171,21 +171,6 @@
             // Form validation logic here
             showToast('Message sent successfully!');
         });
-
-        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            // Form validation logic here
-            showToast('Subscribed successfully!');
-        });
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
     </script>
 </body>
 </html>
