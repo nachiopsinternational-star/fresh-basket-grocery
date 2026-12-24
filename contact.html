@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Fresh Basket</title>
+    <title>Contact Us & Support - Fresh Basket</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="brand.css">
     <script src="data.js" defer></script>
@@ -11,96 +11,166 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="nav container">
+        <div class="container nav">
             <a href="index.html" class="brand">
                 <span class="brand-mark">FB</span>
                 <span class="brand-name">Fresh Basket</span>
             </a>
-            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
-            <nav class="nav">
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <button class="icon-btn" aria-label="Search">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </button>
-                    <button class="icon-btn" aria-label="Cart">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        <span class="badge">0</span>
-                    </button>
-                </div>
-            </nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" aria-label="Search Products">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="icon-btn" aria-label="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge">0</span>
+                </button>
+            </div>
+            <button class="nav-toggle" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
         </div>
     </header>
 
     <main>
+        <section class="section hero-compact">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">We're Here For You</span>
+                    <h1>Get in Touch with Fresh Basket</h1>
+                    <p class="lead">Have a question about our local farmers, organic produce delivery, or your recent grocery order? Drop us a line or visit our flagship marketplace.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="section">
             <div class="container">
-                <h2 class="section-head">Contact Us</h2>
                 <div class="grid grid-2">
-                    <div>
-                        <h3>Get in Touch</h3>
-                        <form id="contact-form" class="form">
-                            <div class="form-row">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" name="name" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="phone">Phone</label>
-                                <input type="tel" id="phone" name="phone">
-                            </div>
-                            <div class="form-row">
-                                <label for="message">Message</label>
-                                <textarea id="message" name="message" rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary">Send Message</button>
-                        </form>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Send Us a Message</h3>
+                            <form id="contact-form" class="form" novalidate>
+                                <div class="form-row">
+                                    <label for="contact-name">Your Full Name</label>
+                                    <input type="text" id="contact-name" name="name" placeholder="Jane Doe" required>
+                                </div>
+                                <div class="form-row">
+                                    <label for="contact-email">Email Address</label>
+                                    <input type="email" id="contact-email" name="email" placeholder="jane@example.com" required>
+                                </div>
+                                <div class="form-row">
+                                    <label for="contact-phone">Phone Number (Optional)</label>
+                                    <input type="tel" id="contact-phone" name="phone" placeholder="(503) 555-0198">
+                                </div>
+                                <div class="form-row">
+                                    <label for="contact-subject">Inquiry Subject</label>
+                                    <select id="contact-subject" name="subject" required>
+                                        <option value="">Select topic...</option>
+                                        <option value="order">Order & Delivery Question</option>
+                                        <option value="produce">Produce Sourcing & Farmers</option>
+                                        <option value="wholesale">Wholesale & Partnership</option>
+                                        <option value="feedback">General Feedback</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <label for="contact-msg">Your Message</label>
+                                    <textarea id="contact-msg" name="message" rows="5" placeholder="How can our team help you today?" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Secure Message</button>
+                            </form>
+                        </div>
                     </div>
-                    <div>
-                        <h3>Store Information</h3>
-                        <div class="card">
+
+                    <div class="contact-info-col">
+                        <div class="card mb-4">
                             <div class="card-body">
-                                <p><strong>Address:</strong> 123 Main Street, Portland, OR 97201</p>
-                                <p><strong>Phone:</strong> (503) 123-4567</p>
-                                <p><strong>Email:</strong> info@freshbasket.com</p>
-                                <p><strong>Hours:</strong> Mon-Sat: 8:00 AM - 8:00 PM, Sun: 9:00 AM - 7:00 PM</p>
+                                <h3>Store & Headquarters</h3>
+                                <p><strong>Address:</strong> 1240 SW Morrison St, Portland, OR 97205</p>
+                                <p><strong>Phone Support:</strong> (503) 789-4321</p>
+                                <p><strong>Customer Care Email:</strong> support@freshbasket.market</p>
+                                <div class="store-hours mt-3">
+                                    <h4>Market Hours</h4>
+                                    <ul class="hours-list">
+                                        <li><span>Monday – Friday:</span> <strong>7:00 AM – 9:00 PM</strong></li>
+                                        <li><span>Saturday:</span> <strong>8:00 AM – 8:00 PM</strong></li>
+                                        <li><span>Sunday:</span> <strong>8:00 AM – 7:00 PM</strong></li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-                        <div class="map-placeholder">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-                                <rect width="400" height="300" fill="#E67E22" />
-                                <text x="200" y="150" font-family="Arial" font-size="24" fill="white" text-anchor="middle">Map Placeholder</text>
-                            </svg>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h3>Flagship Location Map</h3>
+                                <div class="map-wrapper mt-3" style="border-radius: var(--radius); overflow: hidden; background: var(--surface-2); border: 1px solid var(--border);">
+                                    <svg viewBox="0 0 500 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display: block;">
+                                        <rect width="500" height="280" fill="#e8f4ec"/>
+                                        <path d="M0 80 Q 200 60, 500 100" fill="none" stroke="#cbd5e1" stroke-width="12"/>
+                                        <path d="M120 0 Q 140 140, 100 280" fill="none" stroke="#cbd5e1" stroke-width="8"/>
+                                        <path d="M350 0 Q 320 140, 400 280" fill="none" stroke="#cbd5e1" stroke-width="10"/>
+                                        <rect x="220" y="110" width="60" height="50" fill="#166534" rx="6"/>
+                                        <text x="250" y="132" fill="white" font-family="var(--font-sans)" font-size="12" font-weight="bold" text-anchor="middle">Fresh Basket</text>
+                                        <text x="250" y="148" fill="#22c55e" font-family="var(--font-sans)" font-size="9" text-anchor="middle">1240 SW Morrison</text>
+                                        <circle cx="250" cy="175" r="8" fill="#22c55e" opacity="0.6"/>
+                                        <circle cx="250" cy="175" r="3" fill="#112211"/>
+                                    </svg>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section-alt">
+        <section class="section section-alt">
             <div class="container">
-                <h2 class="section-head">Newsletter Signup</h2>
-                <p class="lead">Stay updated with our latest offers and news by subscribing to our newsletter.</p>
-                <form id="newsletter-form" class="form">
-                    <div class="form-row">
-                        <input type="email" id="newsletter-email" name="email" placeholder="Your email address" required>
-                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                <div class="section-head">
+                    <span class="eyebrow">Got Questions?</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p class="lead">Everything you need to know about our organic grocery delivery, pickup, and farm partnerships.</p>
+                </div>
+                <div class="grid grid-2" style="align-items: start;">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="text-primary mb-2">How does same-day delivery work?</h4>
+                            <p>Orders placed before 1:00 PM local time are packed fresh from our cooler shelves and delivered right to your doorstep between 4:00 PM and 8:00 PM the same day.</p>
+                        </div>
                     </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="text-primary mb-2">Are all your products 100% organic?</h4>
+                            <p>We prioritize certified organic produce and non-GMO pantry goods. Any conventional item (like transitional local honey) is explicitly labeled with grower notes on its tag.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="text-primary mb-2">What is your freshness guarantee?</h4>
+                            <p>If you receive any produce or dairy item that does not meet your absolute satisfaction in terms of crispness or quality, snap a photo and contact us for an instant store credit.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="text-primary mb-2">Can I modify or add to my active order?</h4>
+                            <p>Yes! You can add items to your basket up to 3 hours before your scheduled delivery window through your customer account portal or by calling our support line.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta-band">
+            <div class="container text-center">
+                <span class="eyebrow">Stay Connected</span>
+                <h2>Join the Fresh Basket Community</h2>
+                <p class="lead max-width-600 mx-auto">Get weekly seasonal recipes, early access to heirloom harvests, and member-only organic discounts directly in your inbox.</p>
+                <form id="newsletter-form" class="form-inline mt-4" style="max-width: 500px; margin: 0 auto; display: flex; gap: 10px;">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email address" required style="flex: 1; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--border);">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
                 </form>
             </div>
         </section>
@@ -114,63 +184,62 @@
                         <span class="brand-mark">FB</span>
                         <span class="brand-name">Fresh Basket</span>
                     </a>
-                    <p>Your neighborhood market, delivered fresh.</p>
+                    <p class="mt-3">Your neighborhood market, championing regenerative agriculture and uncompromising freshness delivered directly to your kitchen.</p>
                 </div>
                 <div>
-                    <h3>Quick Links</h3>
+                    <h3>Quick Navigation</h3>
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="shop.html">Shop</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="shop.html">Full Grocery Shop</a></li>
+                        <li><a href="about.html">Our Farm Story</a></li>
+                        <li><a href="contact.html">Contact & Support</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3>Contact Us</h3>
-                    <p>123 Main Street, Portland, OR 97201</p>
-                    <p>(503) 123-4567</p>
-                    <p>info@freshbasket.com</p>
+                    <h3>Departments</h3>
+                    <ul>
+                        <li><a href="shop.html?dept=produce">Fresh Produce</a></li>
+                        <li><a href="shop.html?dept=dairy">Dairy & Eggs</a></li>
+                        <li><a href="shop.html?dept=bakery">Artisan Bakery</a></li>
+                        <li><a href="shop.html?dept=pantry">Pantry & Staples</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Flagship Store</h3>
+                    <p>1240 SW Morrison St<br>Portland, OR 97205</p>
+                    <p class="mt-2"><strong>Hours:</strong> 7am - 9pm Daily</p>
+                    <p><strong>Phone:</strong> (503) 789-4321</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
+                <p>&copy; 2025 Fresh Basket Market Inc. All rights reserved. Certified B-Corporation.</p>
             </div>
         </div>
     </footer>
 
     <div class="drawer" id="cart-drawer">
         <div class="drawer-head">
-            <h3>Your Cart</h3>
-            <button class="icon-btn" aria-label="Close cart">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
+            <h3>Your Grocery Cart</h3>
+            <button class="icon-btn" id="close-cart" aria-label="Close cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
         </div>
         <div class="drawer-body">
-            <p>Your cart is empty.</p>
+            <div class="empty-cart-state">
+                <p>Your cart is empty.</p>
+            </div>
         </div>
         <div class="drawer-foot">
             <div class="cart-total">
                 <span>Subtotal:</span>
-                <span>$0.00</span>
+                <span id="cart-subtotal-amount">$0.00</span>
             </div>
-            <a href="checkout.html" class="btn btn-primary">Checkout</a>
+            <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">Proceed to Checkout</a>
         </div>
     </div>
 
     <div class="toast" id="toast">
-        <p>Message here</p>
+        <p id="toast-msg">Notification message here</p>
     </div>
-
-    <script>
-        // Form validation and submission
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            // Form validation logic here
-            showToast('Message sent successfully!');
-        });
-    </script>
 </body>
 </html>
