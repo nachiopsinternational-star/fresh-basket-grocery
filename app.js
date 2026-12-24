@@ -1,40 +1,172 @@
 // Fresh Basket App - 10/10 Standard
 
-// Cart State
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
+function showToast(message) {
+    let toast = document.getElementById('toast-container');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast-container';
+        toast.className = 'toast';
+        toast.innerHTML = '<p id="toast-message"></p>';
+        document.body.appendChild(toast);
+    }
+    const msgEl = toast.querySelector('p') || toast;
+    msgEl.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3000);
+}
+
+function updateCartBadge() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelectorAll('.badge, .cart-count').forEach(el => {
+        el.textContent = count;
+        el.style.display = count > 0 ? 'inline-block' : 'none';
+    });
+}
+
+function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadge();
+}
+
+function addToCart(productId, qty = 1) {
+    if (typeof products === 'undefined') return;
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+        existing.quantity += qty;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            unit: product.unit || 'each',
+            category: product.category,
+            quantity: qty
+        });
+    }
+    saveCart();
+    showToast(`Added ${product.name} to your basket!`);
+}
+
+function renderCartItems() {
+    const container = document.querySelector('.cart-items');
+    const emptyState = document.querySelector('.cart-empty');
+    const subtotalEl = document.getElementById('cart-subtotal');
+    if (!container) return;
+
+    container.innerHTML = '';
+    if (cart.length === 0) {
+        if (emptyState) emptyState.style.display = 'block';
+        if (subtotalEl) subtotalEl.textContent = '$0.00';
+        return;
+    }
+    if (emptyState) emptyState.style.display = 'none';
+
+    let subtotal = 0;
+    cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding: 1rem 0; border-bottom: 1px solid var(--surface-2);';
+        itemEl.innerHTML = `
+            <div>
+                <h4 style="font-size:0.95rem; margin-bottom:0.2rem; color:var(--ink);">${item.name}</h4>
+                <p class="muted" style="font-size:0.85rem;">$${item.price.toFixed(2)} / ${item.unit}</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+                <button class="btn btn-sm btn-ghost qty-dec" data-id="${item.id}">-</button>
+                <span style="font-weight:600; min-width:1.5rem; text-align:center;">${item.quantity}</span>
+                <button class="btn btn-sm btn-ghost qty-inc" data-id="${item.id}">+</button>
+                <button class="btn btn-sm btn-ghost remove-item" data-id="${item.id}" style="color:#dc2626; margin-left:0.5rem;">×</button>
+            </div>
+        `;
+        container.appendChild(itemEl);
+    });
+
+    if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+    // Cart item listeners
+    container.querySelectorAll('.qty-inc').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = cart.find(i => i.id === btn.dataset.id);
+            if (item) { item.quantity++; saveCart(); renderCartItems(); }
+        });
+    });
+    container.querySelectorAll('.qty-dec').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = cart.find(i => i.id === btn.dataset.id);
+            if (item) {
+                item.quantity--;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== btn.dataset.id);
+                }
+                saveCart();
+                renderCartItems();
+            }
+        });
+    });
+    container.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            cart = cart.filter(i => i.id !== btn.dataset.id);
+            saveCart();
+            renderCartItems();
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    // DOM Elements
+    updateCartBadge();
+
+    // Mobile Nav Toggle
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelector('.nav-links');
-    const searchBtn = document.querySelector('.nav-actions .icon-btn:nth-child(1)');
-    const cartBtn = document.querySelector('.nav-actions .icon-btn:nth-child(2)');
-    let cartBadge = document.querySelector('.badge');
-    
-    if (!cartBadge) {
-        cartBadge = document.createElement('span');
-        cartBadge.className = 'badge';
-        if (cartBtn) cartBtn.appendChild(cartBadge);
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', !expanded);
+        });
     }
 
-    // Create search overlay/bar if needed
+    // Search Overlay & Input
+    const searchBtn = document.querySelector('.nav-actions .icon-btn:nth-child(1)');
     let searchForm = document.querySelector('.search-form');
     let searchInput;
     if (!searchForm) {
         searchForm = document.createElement('form');
         searchForm.className = 'search-form';
-        searchInput = document.createElement('input');
-        searchInput.type = 'text';
-        searchInput.placeholder = 'Search 24 farm-fresh products...';
-        searchInput.setAttribute('aria-label', 'Search products');
-        searchForm.appendChild(searchInput);
-        document.body.appendChild(searchForm);
+        searchForm.innerHTML = `<div class="container" style="padding: 1rem; display:flex; gap:0.5rem;"><input type="text" class="field" placeholder="Search 24 farm-fresh products..." aria-label="Search products" style="flex:1;"/><button type="submit" class="btn btn-primary">Search</button></div>`;
+        document.body.insertBefore(searchForm, document.body.firstChild);
+        searchInput = searchForm.querySelector('input');
     } else {
         searchInput = searchForm.querySelector('input');
     }
 
-    // Create cart drawer if not present
+    if (searchBtn && searchForm) {
+        searchBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            searchForm.classList.toggle('show');
+            if (searchForm.classList.contains('show') && searchInput) searchInput.focus();
+        });
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = searchInput ? searchInput.value.trim() : '';
+        if (q) {
+            window.location.href = `shop.html?search=${encodeURIComponent(q)}`;
+        }
+    });
+
+    // Cart Drawer setup
     let cartDrawer = document.getElementById('cart-drawer');
+    let overlay = document.getElementById('overlay');
     if (!cartDrawer) {
         cartDrawer = document.createElement('div');
         cartDrawer.id = 'cart-drawer';
@@ -69,8 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(cartDrawer);
     }
 
-    // Create overlay if not present
-    let overlay = document.getElementById('overlay');
     if (!overlay) {
         overlay = document.createElement('div');
         overlay.id = 'overlay';
@@ -78,37 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(overlay);
     }
 
-    // Create Toast Container
-    let toastContainer = document.getElementById('toast-container');
-    if (!toastContainer) {
-        toastContainer = document.createElement('div');
-        toastContainer.id = 'toast-container';
-        toastContainer.className = 'toast';
-        toastContainer.innerHTML = '<p id="toast-message"></p>';
-        document.body.appendChild(toastContainer);
-    }
-
-    // Navigation Toggle
-    if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('show');
-            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-            navToggle.setAttribute('aria-expanded', !expanded);
-        });
-    }
-
-    // Search Toggle
-    if (searchBtn && searchForm) {
-        searchBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            searchForm.classList.toggle('show');
-            if (searchForm.classList.contains('show') && searchInput) {
-                searchInput.focus();
-            }
-        });
-    }
-
-    // Cart Toggle
+    const cartBtn = document.querySelector('.nav-actions .icon-btn:nth-child(2)');
     if (cartBtn && cartDrawer && overlay) {
         cartBtn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -125,12 +225,11 @@ document.addEventListener('DOMContentLoaded', () => {
             el.addEventListener('click', () => {
                 cartDrawer.classList.remove('show');
                 overlay.classList.remove('show');
-                if (searchForm) searchForm.classList.remove('show');
             });
         }
     });
 
-    // Setup Shop Grid if present
+    // Setup Shop Page Grid if present
     const shopGrid = document.getElementById('shop-product-grid');
     if (shopGrid && typeof products !== 'undefined') {
         const filterChips = document.querySelectorAll('.filter-chips .tag, .department-filter');
@@ -138,22 +237,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const priceValue = document.getElementById('price-value');
         const sortSelect = document.getElementById('sort');
 
+        // Check URL for initial search query
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlSearch = urlParams.get('search');
+        const urlCat = urlParams.get('category');
+        if (urlSearch && searchInput) {
+            searchInput.value = urlSearch;
+        }
+
+        if (urlCat) {
+            filterChips.forEach(c => {
+                if (c.dataset.filter === urlCat || c.dataset.department === urlCat) {
+                    filterChips.forEach(x => x.classList.remove('active'));
+                    c.classList.add('active');
+                }
+            });
+        }
+
         function renderShop() {
             const activeChip = document.querySelector('.filter-chips .tag.active, .department-filter.active');
             const activeFilter = activeChip ? (activeChip.dataset.filter || activeChip.dataset.department || 'all') : 'all';
             const maxPrice = priceRange ? parseInt(priceRange.value) : 50;
+            if (priceValue) priceValue.textContent = `$${maxPrice}`;
             const sortVal = sortSelect ? sortSelect.value : 'featured';
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
             let filtered = products.filter(p => {
                 const matchCat = activeFilter === 'all' || p.category === activeFilter;
                 const matchPrice = p.price <= maxPrice;
-                return matchCat && matchPrice;
+                const matchSearch = !query || p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return matchCat && matchPrice && matchSearch;
             });
-
-            if (searchInput && searchInput.value.trim() !== '') {
-                const q = searchInput.value.toLowerCase();
-                filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
-            }
 
             filtered.sort((a, b) => {
                 if (sortVal === 'price-asc') return a.price - b.price;
@@ -173,29 +287,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const card = document.createElement('div');
                 card.className = 'card';
                 card.innerHTML = `
-                    <div class="card-media">
-                        <span class="badge" style="position:absolute; top:1rem; right:1rem;">${p.rating} ★</span>
-                        <div style="background: linear-gradient(135deg, var(--surface-2), #e2ede5); height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem;">
-                            ${getEmojiForCategory(p.category)}
-                        </div>
+                    <div class="card-media" style="background: linear-gradient(135deg, var(--surface-2), var(--bg)); display:flex; align-items:center; justify-content:center; padding: 2rem; position:relative;">
+                        <span class="badge" style="position:absolute; top:1rem; left:1rem;">${p.category}</span>
+                        <span style="font-size: 3.5rem;">${p.image === 'apple' ? '🍏' : p.image === 'avocado' ? '🥑' : p.image === 'bread' ? '🍞' : p.image === 'milk' ? '🥛' : p.image === 'steak' ? '🥩' : p.image === 'coffee' ? '☕' : '🛒'}</span>
                     </div>
                     <div class="card-body">
-                        <span class="tag" style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.5rem; display: inline-block;">${p.category}</span>
-                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">${p.name}</h3>
-                        <p class="muted" style="font-size: 0.9rem; line-height: 1.4; margin-bottom: 1rem;">${p.description}</p>
-                    </div>
-                    <div class="card-foot" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-top: 1px solid var(--surface-2);">
-                        <div>
-                            <span style="font-weight: 700; font-size: 1.2rem; color: var(--primary);">$${p.price.toFixed(2)}</span>
-                            <span class="muted" style="font-size: 0.8rem;"> / ${p.unit || 'each'}</span>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                            <span class="rating">⭐ ${p.rating}</span>
+                            <span class="price" style="font-weight:700; color:var(--primary);">$${p.price.toFixed(2)} / ${p.unit}</span>
                         </div>
-                        <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="${p.id}">Add to Cart</button>
+                        <h3 style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink);">${p.name}</h3>
+                        <p class="muted" style="font-size:0.9rem; line-height:1.5; margin-bottom:1rem;">${p.description}</p>
+                        <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="${p.id}" style="width:100%;">Add to Basket</button>
                     </div>
                 `;
                 shopGrid.appendChild(card);
             });
 
-            // Attach add to cart listeners
             shopGrid.querySelectorAll('.add-to-cart-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     addToCart(btn.dataset.id);
@@ -212,244 +320,20 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        if (priceRange) {
-            priceRange.addEventListener('input', () => {
-                if (priceValue) priceValue.textContent = `$${priceRange.value}`;
-                renderShop();
-            });
-        }
-
-        if (sortSelect) {
-            sortSelect.addEventListener('change', renderShop);
-        }
-
-        if (searchInput) {
-            searchInput.addEventListener('input', renderShop);
-        }
+        if (priceRange) priceRange.addEventListener('input', renderShop);
+        if (sortSelect) sortSelect.addEventListener('change', renderShop);
+        if (searchInput) searchInput.addEventListener('input', renderShop);
 
         renderShop();
     }
 
-    // Setup Home / Featured grids if present
-    const featuredGrid = document.getElementById('featured-products-grid');
-    if (featuredGrid && typeof products !== 'undefined') {
-        featuredGrid.innerHTML = '';
-        products.slice(0, 8).forEach(p => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = `
-                <div class="card-media" style="position:relative;">
-                    <div style="background: linear-gradient(135deg, var(--surface-2), #e2ede5); height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
-                        ${getEmojiForCategory(p.category)}
-                    </div>
-                </div>
-                <div class="card-body">
-                    <h3 style="font-size: 1rem; margin-bottom: 0.25rem;">${p.name}</h3>
-                    <p class="muted" style="font-size: 0.85rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${p.description}</p>
-                </div>
-                <div class="card-foot" style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem; border-top:1px solid var(--surface-2);">
-                    <span style="font-weight:700; color:var(--primary);">$${p.price.toFixed(2)}</span>
-                    <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="${p.id}">Add</button>
-                </div>
-            `;
-            featuredGrid.appendChild(card);
-        });
-
-        featuredGrid.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    // Global Add to Cart buttons on index or other pages
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+        if (!btn.dataset.listenerAttached) {
+            btn.dataset.listenerAttached = 'true';
             btn.addEventListener('click', () => {
-                addToCart(btn.dataset.id);
+                if (btn.dataset.id) addToCart(btn.dataset.id);
             });
-        });
-    }
-
-    updateCartBadge();
+        }
+    });
 });
-
-function getEmojiForCategory(cat) {
-    switch(cat) {
-        case 'produce': return '🍎';
-        case 'dairy-eggs': return '🥛';
-        case 'bakery': return '🍞';
-        case 'meat': return '🥩';
-        case 'pantry': return '🥫';
-        case 'beverages': return '🥤';
-        case 'snacks': return '🍪';
-        case 'frozen': return '🍦';
-        default: return '🛒';
-    }
-}
-
-function updateCartBadge() {
-    const badge = document.querySelector('.badge');
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    if (badge) {
-        badge.textContent = count;
-        badge.style.display = count > 0 ? 'inline-block' : 'none';
-    }
-}
-
-function addToCart(id) {
-    const p = products.find(item => item.id === id);
-    if (!p) return;
-    const existing = cart.find(item => item.id === id);
-    if (existing) {
-        existing.quantity += 1;
-    } else {
-        cart.push({ ...p, quantity: 1 });
-    }
-    localStorage.setItem('cart', JSON.stringify(cart));
-    updateCartBadge();
-    showToast(`Added ${p.name} to your basket!`);
-}
-
-function renderCartItems() {
-    const container = document.querySelector('.cart-items');
-    const emptyState = document.querySelector('.cart-empty');
-    const subtotalEl = document.getElementById('cart-subtotal');
-    if (!container) return;
-
-    container.innerHTML = '';
-    if (cart.length === 0) {
-        if (emptyState) emptyState.style.display = 'block';
-        if (subtotalEl) subtotalEl.textContent = '$0.00';
-        return;
-    }
-
-    if (emptyState) emptyState.style.display = 'none';
-    let subtotal = 0;
-
-    cart.forEach(item => {
-        subtotal += item.price * item.quantity;
-        const row = document.createElement('div');
-        row.className = 'cart-item';
-        row.style.cssText = 'display:flex; gap:1rem; align-items:center; padding: 1rem 0; border-bottom: 1px solid var(--surface-2);';
-        row.innerHTML = `
-            <div style="font-size:2rem; background:var(--surface-2); width:50px; height:50px; display:flex; align-items:center; justify-content:center; border-radius:8px;">${getEmojiForCategory(item.category)}</div>
-            <div style="flex:1;">
-                <h4 style="font-size:0.95rem; margin-bottom:0.2rem;">${item.name}</h4>
-                <p style="font-weight:600; color:var(--primary); font-size:0.9rem;">$${item.price.toFixed(2)}</p>
-            </div>
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-                <button class="btn btn-ghost btn-sm dec-btn" data-id="${item.id}">-</button>
-                <span style="font-weight:600; font-size:0.9rem;">${item.quantity}</span>
-                <button class="btn btn-ghost btn-sm inc-btn" data-id="${item.id}">+</button>
-            </div>
-        `;
-        container.appendChild(row);
-    });
-
-    if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-
-    container.querySelectorAll('.inc-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item = cart.find(i => i.id === btn.dataset.id);
-            if (item) {
-                item.quantity += 1;
-                localStorage.setItem('cart', JSON.stringify(cart));
-                updateCartBadge();
-                renderCartItems();
-            }
-        });
-    });
-
-    container.querySelectorAll('.dec-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item = cart.find(i => i.id === btn.dataset.id);
-            if (item) {
-                item.quantity -= 1;
-                if (item.quantity <= 0) {
-                    cart = cart.filter(i => i.id !== btn.dataset.id);
-                }
-                localStorage.setItem('cart', JSON.stringify(cart));
-                updateCartBadge();
-                renderCartItems();
-            }
-        });
-    });
-}
-
-function showToast(msg) {
-    const toast = document.getElementById('toast-container');
-    const msgEl = document.getElementById('toast-message');
-    if (!toast || !msgEl) return;
-    msgEl.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 3000);
-}
-
-
-// Checkout Page Logic
-if (document.getElementById('checkout-form')) {
-    const checkoutForm = document.getElementById('checkout-form');
-    const orderItems = document.getElementById('order-items');
-    const subtotalEl = document.getElementById('subtotal');
-    const shippingEl = document.getElementById('shipping');
-    const taxEl = document.getElementById('tax');
-    const totalEl = document.getElementById('total');
-    const placeOrderBtn = document.getElementById('place-order');
-
-    // Render order items
-    function renderOrderItems() {
-        orderItems.innerHTML = '';
-        let subtotal = 0;
-
-        cart.forEach(item => {
-            const product = products.find(p => p.id === item.id);
-            if (product) {
-                const itemTotal = product.price * item.quantity;
-                subtotal += itemTotal;
-
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${product.name}</td>
-                    <td>$${product.price.toFixed(2)}</td>
-                    <td>${item.quantity}</td>
-                    <td>$${itemTotal.toFixed(2)}</td>
-                `;
-                orderItems.appendChild(row);
-            }
-        });
-
-        // Update totals
-        const shipping = 5.00;
-        const tax = subtotal * 0.08;
-        const total = subtotal + shipping + tax;
-
-        subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-        shippingEl.textContent = `$${shipping.toFixed(2)}`;
-        taxEl.textContent = `$${tax.toFixed(2)}`;
-        totalEl.textContent = `$${total.toFixed(2)}`;
-    }
-
-    // Place order
-    function placeOrder(event) {
-        event.preventDefault();
-
-        if (cart.length === 0) {
-            showToast('Your cart is empty!');
-            return;
-        }
-
-        // Validate form
-        if (!checkoutForm.checkValidity()) {
-            showToast('Please fill in all required fields.');
-            return;
-        }
-
-        // Simulate order placement
-        showToast('Order placed successfully!');
-        cart = [];
-        localStorage.setItem('cart', JSON.stringify(cart));
-        updateCartBadge();
-        renderOrderItems();
-        checkoutForm.reset();
-    }
-
-    // Event listeners
-    placeOrderBtn.addEventListener('click', placeOrder);
-
-    // Initial render
-    renderOrderItems();
-}
