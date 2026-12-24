@@ -11,36 +11,34 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="container">
-            <a href="index.html" class="brand">
+        <div class="nav container">
+            <a class="brand" href="index.html">
                 <span class="brand-mark">FB</span>
                 <span class="brand-name">Fresh Basket</span>
             </a>
-            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
-            <nav class="nav">
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <button class="icon-btn" aria-label="Search">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </button>
-                    <button class="icon-btn" aria-label="Cart">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        <span class="badge">0</span>
-                    </button>
-                </div>
-            </nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="icon-btn" aria-label="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge">0</span>
+                </button>
+            </div>
+            <button class="nav-toggle" aria-label="Menu">☰</button>
         </div>
     </header>
 
@@ -72,20 +70,36 @@
         <section class="section">
             <div class="container">
                 <div class="section-head">
-                    <h2>Our Mission</h2>
-                    <p class="lead">At Fresh Basket, we believe in the power of fresh, locally-sourced ingredients to create delicious meals and a healthier community.</p>
+                    <h2>Our Timeline</h2>
+                    <p class="lead">A look back at our journey since 2010.</p>
                 </div>
-                <div class="grid grid-2">
-                    <div class="card">
-                        <div class="card-body">
-                            <h3>Quality Ingredients</h3>
-                            <p>We source our products from local farms and trusted suppliers to ensure the highest quality and freshness.</p>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2010</div>
+                        <div class="timeline-content">
+                            <h3>Founded</h3>
+                            <p>Fresh Basket opened its first store in downtown Portland.</p>
                         </div>
                     </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <h3>Exceptional Service</h3>
-                            <p>Our friendly and knowledgeable staff are always here to help you find the perfect products for your needs.</p>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2012</div>
+                        <div class="timeline-content">
+                            <h3>First Expansion</h3>
+                            <p>Opened a second location in Northeast Portland.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-content">
+                            <h3>Online Shopping</h3>
+                            <p>Launched our online store to serve more customers.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h3>Sustainability Commitment</h3>
+                            <p>Began sourcing 100% of our products from local farms.</p>
                         </div>
                     </div>
                 </div>
@@ -109,6 +123,7 @@
                         <div class="card-body">
                             <h3>John Doe</h3>
                             <p>Founder & CEO</p>
+                            <p>John has over 20 years of experience in the grocery industry and founded Fresh Basket to bring fresh, local produce to Portland.</p>
                         </div>
                     </div>
                     <div class="card">
@@ -121,6 +136,7 @@
                         <div class="card-body">
                             <h3>Jane Smith</h3>
                             <p>Operations Manager</p>
+                            <p>Jane oversees our daily operations, ensuring our stores run smoothly and efficiently.</p>
                         </div>
                     </div>
                     <div class="card">
@@ -133,6 +149,7 @@
                         <div class="card-body">
                             <h3>Mike Johnson</h3>
                             <p>Head of Marketing</p>
+                            <p>Mike leads our marketing efforts, helping us connect with customers and grow our brand.</p>
                         </div>
                     </div>
                 </div>
@@ -142,11 +159,64 @@
         <section class="section">
             <div class="container">
                 <div class="section-head">
-                    <h2>Customer Testimonials</h2>
-                    <p class="lead">Hear what our customers have to say about Fresh Basket.</p>
+                    <h2>Our Values</h2>
+                    <p class="lead">The principles that guide us every day.</p>
                 </div>
-                <div class="grid grid-3" id="testimonial-carousel">
-                    <!-- Testimonials will be inserted here by JavaScript -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="icon-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Quality</h3>
+                            <p>We are committed to providing the highest quality products to our customers.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="icon-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3>Community</h3>
+                            <p>We believe in giving back to the community that supports us.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="icon-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3>Sustainability</h3>
+                            <p>We are dedicated to sustainable practices and reducing our environmental impact.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="icon-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3>Customer Service</h3>
+                            <p>We strive to provide exceptional customer service to every customer who walks through our doors.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -164,7 +234,7 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <h3>Fresh Basket</h3>
-                    <p>Your neighborhood market, delivered fresh.</p>
+                    <p>Your neighborhood grocery store, fresh every day.</p>
                 </div>
                 <div class="footer-col">
                     <h3>Quick Links</h3>
@@ -180,9 +250,31 @@
                     <address>
                         123 Main Street<br>
                         Portland, OR 97201<br>
-                        <a href="tel:+15031234567">(503) 123-4567</a><br>
-                        <a href="mailto:info@freshbasket.com">info@freshbasket.com</a>
+                        Phone: (503) 555-1234<br>
+                        Email: info@freshbasket.com
                     </address>
+                </div>
+                <div class="footer-col">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -190,27 +282,5 @@
             </div>
         </div>
     </footer>
-
-    <script>
-        // Insert testimonials into the carousel
-        document.addEventListener('DOMContentLoaded', function() {
-            const testimonials = window.FRESH_DATA.testimonials;
-            const carousel = document.getElementById('testimonial-carousel');
-
-            testimonials.forEach(testimonial => {
-                const testimonialCard = document.createElement('div');
-                testimonialCard.className = 'card';
-                testimonialCard.innerHTML = `
-                    <div class="card-body">
-                        <blockquote class="quote">
-                            <p>${testimonial.text}</p>
-                            <footer>— ${testimonial.name}</footer>
-                        </blockquote>
-                    </div>
-                `;
-                carousel.appendChild(testimonialCard);
-            });
-        });
-    </script>
 </body>
 </html>
