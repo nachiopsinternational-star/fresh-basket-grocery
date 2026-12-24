@@ -11,7 +11,7 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="container">
+        <div class="nav container">
             <a href="index.html" class="brand">
                 <span class="brand-mark">FB</span>
                 <span class="brand-name">Fresh Basket</span>
@@ -169,304 +169,280 @@
         document.addEventListener('DOMContentLoaded', function() {
             // Render product cards
             const productGrid = document.getElementById('product-grid');
-            const products = window.FRESH_DATA.products;
-
-            products.forEach(product => {
-                const productCard = document.createElement('div');
-                productCard.className = 'card product-card';
-                productCard.setAttribute('data-category', product.category);
-                productCard.setAttribute('data-price', product.price);
-
-                productCard.innerHTML = `
-                    <div class="card-media">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        </svg>
-                    </div>
-                    <div class="card-body">
-                        <h3>${product.name}</h3>
-                        <p class="price">$${product.price.toFixed(2)} per ${product.unit}</p>
-                        <p class="rating">Rating: ${product.rating}/5</p>
-                        <p>${product.description}</p>
-                    </div>
-                    <div class="card-foot">
-                        <button class="btn btn-sm btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
-                        <button class="btn btn-sm btn-ghost quick-view" data-id="${product.id}">Quick View</button>
-                    </div>
-                `;
-
-                productGrid.appendChild(productCard);
-            });
-
-            // Filter products by department
+            
+            // Filter controls
             const filterChips = document.querySelectorAll('.filter-chips .tag');
-            filterChips.forEach(chip => {
-                chip.addEventListener('click', function() {
-                    filterChips.forEach(c => c.classList.remove('active'));
-                    this.classList.add('active');
-
-                    const filter = this.getAttribute('data-filter');
-                    const productCards = document.querySelectorAll('.product-card');
-
-                    productCards.forEach(card => {
-                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                            card.style.display = 'block';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-
-            // Filter products by price range
             const priceRange = document.getElementById('price-range');
             const priceValue = document.getElementById('price-value');
-
-            priceRange.addEventListener('input', function() {
-                const maxPrice = parseInt(this.value);
-                priceValue.textContent = `$${maxPrice}+`;
-
-                const productCards = document.querySelectorAll('.product-card');
-
-                productCards.forEach(card => {
-                    const price = parseFloat(card.getAttribute('data-price'));
-                    if (price <= maxPrice) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-
-            // Sort products
             const sortSelect = document.getElementById('sort');
-            sortSelect.addEventListener('change', function() {
-                const sortValue = this.value;
-                const productCards = Array.from(document.querySelectorAll('.product-card'));
-
-                productCards.sort((a, b) => {
-                    const aName = a.querySelector('h3').textContent;
-                    const bName = b.querySelector('h3').textContent;
-                    const aPrice = parseFloat(a.getAttribute('data-price'));
-                    const bPrice = parseFloat(b.getAttribute('data-price'));
-                    const aRating = parseFloat(a.querySelector('.rating').textContent.split(': ')[1].split('/')[0]);
-                    const bRating = parseFloat(b.querySelector('.rating').textContent.split(': ')[1].split('/')[0]);
-
-                    if (sortValue === 'name-asc') {
-                        return aName.localeCompare(bName);
-                    } else if (sortValue === 'name-desc') {
-                        return bName.localeCompare(aName);
-                    } else if (sortValue === 'price-asc') {
-                        return aPrice - bPrice;
-                    } else if (sortValue === 'price-desc') {
-                        return bPrice - aPrice;
-                    } else if (sortValue === 'rating') {
-                        return bRating - aRating;
-                    }
-                });
-
-                const productGrid = document.getElementById('product-grid');
+            
+            // Quick view modal
+            const quickViewModal = document.getElementById('quick-view-modal');
+            const quickViewContent = document.querySelector('.quick-view-content');
+            const closeQuickViewBtn = document.querySelector('#quick-view-modal .icon-btn');
+            
+            // Cart drawer
+            const cartDrawer = document.getElementById('cart-drawer');
+            const cartItems = document.getElementById('cart-items');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartBadge = document.querySelector('.badge');
+            const continueShoppingBtn = document.getElementById('continue-shopping');
+            
+            // Toast
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            // Overlay
+            const overlay = document.getElementById('overlay');
+            
+            // Initialize UI
+            function initUI() {
+                renderProductCards(FRESH_DATA.products);
+                updatePriceValue();
+                updateCart();
+            }
+            
+            // Render product cards
+            function renderProductCards(products) {
                 productGrid.innerHTML = '';
-                productCards.forEach(card => productGrid.appendChild(card));
-            });
-
-            // Add to cart
-            const addToCartButtons = document.querySelectorAll('.add-to-cart');
-            addToCartButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const productId = this.getAttribute('data-id');
-                    const product = window.FRESH_DATA.products.find(p => p.id === productId);
-
-                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
-                    const existingItem = cart.find(item => item.id === productId);
-
-                    if (existingItem) {
-                        existingItem.quantity += 1;
-                    } else {
-                        cart.push({ ...product, quantity: 1 });
-                    }
-
-                    localStorage.setItem('cart', JSON.stringify(cart));
-                    updateCartCount();
-                    showToast(`${product.name} added to cart`);
-                });
-            });
-
-            // Quick view
-            const quickViewButtons = document.querySelectorAll('.quick-view');
-            quickViewButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const productId = this.getAttribute('data-id');
-                    const product = window.FRESH_DATA.products.find(p => p.id === productId);
-
-                    const quickViewContent = document.querySelector('.quick-view-content');
-                    quickViewContent.innerHTML = `
-                        <div class="card-media">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            </svg>
+                
+                products.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'card';
+                    productCard.innerHTML = `
+                        <div class="card-media" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+                            <img src="${product.image}" alt="${product.name}">
                         </div>
                         <div class="card-body">
                             <h3>${product.name}</h3>
-                            <p class="price">$${product.price.toFixed(2)} per ${product.unit}</p>
-                            <p class="rating">Rating: ${product.rating}/5</p>
+                            <p class="price">$${product.price.toFixed(2)}</p>
+                            <div class="rating">
+                                ${renderRating(product.rating)}
+                            </div>
                             <p>${product.description}</p>
                         </div>
                         <div class="card-foot">
                             <button class="btn btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
+                            <button class="btn btn-ghost quick-view" data-id="${product.id}">Quick View</button>
                         </div>
                     `;
-
-                    const quickViewModal = document.getElementById('quick-view-modal');
-                    const overlay = document.getElementById('overlay');
-                    quickViewModal.style.display = 'block';
-                    overlay.style.display = 'block';
+                    
+                    productGrid.appendChild(productCard);
                 });
-            });
-
-            // Close quick view
-            const closeQuickViewButton = document.querySelector('#quick-view-modal .icon-btn');
-            closeQuickViewButton.addEventListener('click', function() {
-                const quickViewModal = document.getElementById('quick-view-modal');
-                const overlay = document.getElementById('overlay');
-                quickViewModal.style.display = 'none';
-                overlay.style.display = 'none';
-            });
-
-            // Toggle cart drawer
-            const cartButton = document.querySelector('.nav-actions .icon-btn[aria-label="Cart"]');
-            const cartDrawer = document.getElementById('cart-drawer');
-            const overlay = document.getElementById('overlay');
-
-            cartButton.addEventListener('click', function() {
-                cartDrawer.classList.add('open');
-                overlay.style.display = 'block';
-                renderCartItems();
-            });
-
-            const closeCartButton = document.querySelector('#cart-drawer .icon-btn');
-            closeCartButton.addEventListener('click', function() {
-                cartDrawer.classList.remove('open');
-                overlay.style.display = 'none';
-            });
-
-            const continueShoppingButton = document.getElementById('continue-shopping');
-            continueShoppingButton.addEventListener('click', function() {
-                cartDrawer.classList.remove('open');
-                overlay.style.display = 'none';
-            });
-
-            // Update cart count
-            function updateCartCount() {
-                const cart = JSON.parse(localStorage.getItem('cart')) || [];
-                const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
-                document.querySelector('.nav-actions .badge').textContent = cartCount;
             }
-
-            // Render cart items
-            function renderCartItems() {
+            
+            // Render rating stars
+            function renderRating(rating) {
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= rating) {
+                        stars += '<span class="star filled">★</span>';
+                    } else {
+                        stars += '<span class="star">★</span>';
+                    }
+                }
+                return stars;
+            }
+            
+            // Update price value
+            function updatePriceValue() {
+                priceValue.textContent = `$${priceRange.value}+`;
+            }
+            
+            // Update cart
+            function updateCart() {
                 const cart = JSON.parse(localStorage.getItem('cart')) || [];
-                const cartItems = document.getElementById('cart-items');
-                const cartSubtotal = document.getElementById('cart-subtotal');
-
                 cartItems.innerHTML = '';
-                let subtotal = 0;
-
-                cart.forEach(item => {
-                    const cartItem = document.createElement('div');
-                    cartItem.className = 'cart-item';
-                    cartItem.innerHTML = `
-                        <div class="cart-item-info">
-                            <h4>${item.name}</h4>
-                            <p class="price">$${item.price.toFixed(2)} per ${item.unit}</p>
-                        </div>
-                        <div class="cart-item-actions">
-                            <div class="quantity-control">
-                                <button class="btn btn-sm decrease-quantity" data-id="${item.id}">-</button>
-                                <span class="quantity">${item.quantity}</span>
-                                <button class="btn btn-sm increase-quantity" data-id="${item.id}">+</button>
+                
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<p>Your cart is empty</p>';
+                } else {
+                    cart.forEach(item => {
+                        const product = FRESH_DATA.products.find(p => p.id === item.id);
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'cart-item';
+                        cartItem.innerHTML = `
+                            <div class="cart-item-info">
+                                <h4>${product.name}</h4>
+                                <p class="price">$${product.price.toFixed(2)}</p>
+                                <div class="quantity">
+                                    <button class="btn btn-sm decrease" data-id="${product.id}">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="btn btn-sm increase" data-id="${product.id}">+</button>
+                                </div>
                             </div>
-                            <button class="btn btn-sm btn-ghost remove-item" data-id="${item.id}">Remove</button>
-                        </div>
-                    `;
-
-                    cartItems.appendChild(cartItem);
-                    subtotal += item.price * item.quantity;
-                });
-
+                            <button class="icon-btn remove" data-id="${product.id}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        `;
+                        
+                        cartItems.appendChild(cartItem);
+                    });
+                }
+                
+                const subtotal = cart.reduce((total, item) => {
+                    const product = FRESH_DATA.products.find(p => p.id === item.id);
+                    return total + (product.price * item.quantity);
+                }, 0);
+                
                 cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
-
-                // Add event listeners for quantity controls and remove buttons
-                const decreaseButtons = document.querySelectorAll('.decrease-quantity');
-                const increaseButtons = document.querySelectorAll('.increase-quantity');
-                const removeButtons = document.querySelectorAll('.remove-item');
-
-                decreaseButtons.forEach(button => {
-                    button.addEventListener('click', function() {
-                        const productId = this.getAttribute('data-id');
-                        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-                        const itemIndex = cart.findIndex(item => item.id === productId);
-
-                        if (itemIndex !== -1) {
-                            if (cart[itemIndex].quantity > 1) {
-                                cart[itemIndex].quantity -= 1;
-                            } else {
-                                cart.splice(itemIndex, 1);
-                            }
-
-                            localStorage.setItem('cart', JSON.stringify(cart));
-                            renderCartItems();
-                            updateCartCount();
-                        }
-                    });
-                });
-
-                increaseButtons.forEach(button => {
-                    button.addEventListener('click', function() {
-                        const productId = this.getAttribute('data-id');
-                        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-                        const itemIndex = cart.findIndex(item => item.id === productId);
-
-                        if (itemIndex !== -1) {
-                            cart[itemIndex].quantity += 1;
-                            localStorage.setItem('cart', JSON.stringify(cart));
-                            renderCartItems();
-                            updateCartCount();
-                        }
-                    });
-                });
-
-                removeButtons.forEach(button => {
-                    button.addEventListener('click', function() {
-                        const productId = this.getAttribute('data-id');
-                        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-                        const itemIndex = cart.findIndex(item => item.id === productId);
-
-                        if (itemIndex !== -1) {
-                            cart.splice(itemIndex, 1);
-                            localStorage.setItem('cart', JSON.stringify(cart));
-                            renderCartItems();
-                            updateCartCount();
-                        }
-                    });
-                });
+                cartBadge.textContent = cart.length;
             }
-
-            // Show toast message
+            
+            // Show toast
             function showToast(message) {
-                const toast = document.getElementById('toast');
-                const toastMessage = document.getElementById('toast-message');
-
                 toastMessage.textContent = message;
                 toast.classList.add('show');
-
                 setTimeout(() => {
                     toast.classList.remove('show');
                 }, 3000);
             }
-
-            // Initialize cart count
-            updateCartCount();
+            
+            // Event listeners
+            filterChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    filterChips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    
+                    const filter = chip.dataset.filter;
+                    let filteredProducts = FRESH_DATA.products;
+                    
+                    if (filter !== 'all') {
+                        filteredProducts = FRESH_DATA.products.filter(product => product.category === filter);
+                    }
+                    
+                    renderProductCards(filteredProducts);
+                });
+            });
+            
+            priceRange.addEventListener('input', () => {
+                updatePriceValue();
+                
+                const maxPrice = parseInt(priceRange.value);
+                const filteredProducts = FRESH_DATA.products.filter(product => product.price <= maxPrice);
+                
+                renderProductCards(filteredProducts);
+            });
+            
+            sortSelect.addEventListener('change', () => {
+                const sortValue = sortSelect.value;
+                let sortedProducts = [...FRESH_DATA.products];
+                
+                if (sortValue === 'name-asc') {
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                } else if (sortValue === 'name-desc') {
+                    sortedProducts.sort((a, b) => b.name.localeCompare(a.name));
+                } else if (sortValue === 'price-asc') {
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                } else if (sortValue === 'price-desc') {
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                } else if (sortValue === 'rating') {
+                    sortedProducts.sort((a, b) => b.rating - a.rating);
+                }
+                
+                renderProductCards(sortedProducts);
+            });
+            
+            productGrid.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    const product = FRESH_DATA.products.find(p => p.id === productId);
+                    
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const existingItem = cart.find(item => item.id === productId);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({ id: productId, quantity: 1 });
+                    }
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCart();
+                    showToast(`${product.name} added to cart`);
+                } else if (e.target.classList.contains('quick-view')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    const product = FRESH_DATA.products.find(p => p.id === productId);
+                    
+                    quickViewContent.innerHTML = `
+                        <div class="quick-view-media">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="quick-view-info">
+                            <h2>${product.name}</h2>
+                            <p class="price">$${product.price.toFixed(2)}</p>
+                            <div class="rating">
+                                ${renderRating(product.rating)}
+                            </div>
+                            <p>${product.description}</p>
+                            <button class="btn btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
+                        </div>
+                    `;
+                    
+                    quickViewModal.classList.add('show');
+                    overlay.classList.add('show');
+                }
+            });
+            
+            closeQuickViewBtn.addEventListener('click', () => {
+                quickViewModal.classList.remove('show');
+                overlay.classList.remove('show');
+            });
+            
+            overlay.addEventListener('click', () => {
+                quickViewModal.classList.remove('show');
+                overlay.classList.remove('show');
+            });
+            
+            cartDrawer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    cart = cart.filter(item => item.id !== productId);
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCart();
+                } else if (e.target.classList.contains('decrease')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const existingItem = cart.find(item => item.id === productId);
+                    
+                    if (existingItem) {
+                        if (existingItem.quantity > 1) {
+                            existingItem.quantity -= 1;
+                        } else {
+                            cart = cart.filter(item => item.id !== productId);
+                        }
+                    }
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCart();
+                } else if (e.target.classList.contains('increase')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const existingItem = cart.find(item => item.id === productId);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    }
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCart();
+                }
+            });
+            
+            continueShoppingBtn.addEventListener('click', () => {
+                cartDrawer.classList.remove('show');
+                overlay.classList.remove('show');
+            });
+            
+            initUI();
         });
     </script>
 </body>
