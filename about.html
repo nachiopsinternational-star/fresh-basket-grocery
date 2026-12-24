@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Fresh Basket</title>
+    <title>About Us & Farm-to-Table Mission - Fresh Basket</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="brand.css">
     <script src="data.js" defer></script>
@@ -19,7 +19,7 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="shop.html">Shop</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="about.html" class="active">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -47,184 +47,189 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-copy">
-                        <h1>Our Story</h1>
-                        <p class="lead">Fresh Basket was founded in 2010 with a simple mission: to bring the freshest, highest-quality groceries to our community. Over the years, we've grown into a beloved neighborhood market, known for our exceptional service and commitment to sustainability.</p>
+                        <span class="eyebrow">Our Farm-to-Table Mission</span>
+                        <h1>Nourishing Our Community With Integrity</h1>
+                        <p class="lead">Founded in 2012, Fresh Basket connects conscious urban eaters directly with regenerative family farms, sustainable fisheries, and artisan bakers within a 75-mile radius.</p>
+                        <div class="hero-actions">
+                            <a href="shop.html" class="btn btn-primary">Explore Fresh Goods</a>
+                            <a href="contact.html" class="btn btn-ghost">Visit Our Market</a>
+                        </div>
                     </div>
                     <div class="hero-art">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-                            <defs>
-                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#E67E22" />
-                                    <stop offset="100%" stop-color="#27AE60" />
-                                </linearGradient>
-                            </defs>
-                            <rect width="200" height="200" fill="url(#gradient)" />
-                            <circle cx="100" cy="100" r="80" fill="#F5F9F2" />
-                            <text x="100" y="100" text-anchor="middle" dy=".3em" font-family="Playfair Display" font-size="24" fill="#2C3E50">Fresh Basket</text>
+                        <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                            <rect width="400" height="320" rx="24" fill="var(--surface-2)"/>
+                            <path d="M50 260C50 215.817 85.8172 180 130 180H270C314.183 180 350 215.817 350 260V290H50V260Z" fill="var(--primary)" fill-opacity="0.15"/>
+                            <circle cx="120" cy="120" r="50" fill="var(--primary)" fill-opacity="0.2"/>
+                            <path d="M100 120L115 135L145 105" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="280" cy="100" r="40" fill="var(--accent)" fill-opacity="0.2"/>
+                            <path d="M265 100H295M280 85V115" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+                            <rect x="160" y="210" width="80" height="60" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+                            <path d="M180 235H220M180 250H205" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
                         </svg>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Sustainability Metrics & Stats Grid -->
         <section class="section">
             <div class="container">
                 <div class="section-head">
-                    <h2>Our Timeline</h2>
-                    <p class="lead">A look back at our journey since 2010.</p>
+                    <span class="eyebrow">Our Impact</span>
+                    <h2>Sustainability in Numbers</h2>
+                    <p class="lead">We hold ourselves accountable to rigorous environmental and social standards every single day.</p>
                 </div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-year">2010</div>
-                        <div class="timeline-content">
-                            <h3>Founded</h3>
-                            <p>Fresh Basket opened its first store in downtown Portland.</p>
+                <div class="stats grid grid-4">
+                    <div class="stat card">
+                        <div class="card-body text-center">
+                            <span class="display-3" style="font-size: 2.75rem; font-weight: 800; color: var(--primary); display: block; margin-bottom: 0.5rem;">75 mi</span>
+                            <p style="font-weight: 600; color: var(--ink); margin-bottom: 0.25rem;">Average Food Miles</p>
+                            <p class="muted" style="font-size: 0.9rem;">Direct from local growers to our shelves.</p>
                         </div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2012</div>
-                        <div class="timeline-content">
-                            <h3>First Expansion</h3>
-                            <p>Opened a second location in Northeast Portland.</p>
+                    <div class="stat card">
+                        <div class="card-body text-center">
+                            <span class="display-3" style="font-size: 2.75rem; font-weight: 800; color: var(--primary); display: block; margin-bottom: 0.5rem;">100%</span>
+                            <p style="font-weight: 600; color: var(--ink); margin-bottom: 0.25rem;">Compostable Packaging</p>
+                            <p class="muted" style="font-size: 0.9rem;">Zero single-use plastics in deliveries.</p>
                         </div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2015</div>
-                        <div class="timeline-content">
-                            <h3>Online Shopping</h3>
-                            <p>Launched our online store to serve more customers.</p>
+                    <div class="stat card">
+                        <div class="card-body text-center">
+                            <span class="display-3" style="font-size: 2.75rem; font-weight: 800; color: var(--primary); display: block; margin-bottom: 0.5rem;">42+</span>
+                            <p style="font-weight: 600; color: var(--ink); margin-bottom: 0.25rem;">Family Farms</p>
+                            <p class="muted" style="font-size: 0.9rem;">Long-term fair trade partnerships.</p>
                         </div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-year">2018</div>
-                        <div class="timeline-content">
-                            <h3>Sustainability Commitment</h3>
-                            <p>Began sourcing 100% of our products from local farms.</p>
+                    <div class="stat card">
+                        <div class="card-body text-center">
+                            <span class="display-3" style="font-size: 2.75rem; font-weight: 800; color: var(--primary); display: block; margin-bottom: 0.5rem;">15k</span>
+                            <p style="font-weight: 600; color: var(--ink); margin-bottom: 0.25rem;">Meals Donated</p>
+                            <p class="muted" style="font-size: 0.9rem;">Partnered with regional food banks.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section-alt">
+        <!-- Grower Partner Spotlight Cards -->
+        <section class="section section-alt">
             <div class="container">
                 <div class="section-head">
-                    <h2>Our Team</h2>
-                    <p class="lead">Meet the people who make Fresh Basket a success.</p>
+                    <span class="eyebrow">Meet Our Growers</span>
+                    <h2>Local Grower Partner Spotlight</h2>
+                    <p class="lead">Get to know the passionate farmers and artisans who cultivate the exceptional food on your table.</p>
                 </div>
                 <div class="grid grid-3">
                     <div class="card">
-                        <div class="card-media">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-                                <circle cx="100" cy="100" r="80" fill="#E67E22" />
-                                <text x="100" y="100" text-anchor="middle" dy=".3em" font-family="Playfair Display" font-size="24" fill="#FFFFFF">JD</text>
+                        <div class="card-media" style="background: linear-gradient(135deg, #16a34a22, #16a34a44); padding: 2rem; display: flex; align-items: center; justify-content: center;">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
                             </svg>
                         </div>
                         <div class="card-body">
-                            <h3>John Doe</h3>
-                            <p>Founder & CEO</p>
-                            <p>John has over 20 years of experience in the grocery industry and founded Fresh Basket to bring fresh, local produce to Portland.</p>
+                            <span class="badge badge-sm" style="margin-bottom: 0.5rem; background: var(--primary); color: #fff;">Organic Produce</span>
+                            <h3>Green Valley Orchards</h3>
+                            <p class="muted" style="font-size: 0.9rem; margin-bottom: 0.75rem;">Hood River Valley, OR — Managed by Elena & Marcus Vance</p>
+                            <p>For three generations, Green Valley Orchards has practiced organic tree fruit cultivation without synthetic pesticides, protecting beneficial pollinators and mountain watershed health.</p>
+                        </div>
+                        <div class="card-foot">
+                            <span class="tag">Apples & Berries</span>
+                            <span class="tag">Since 1984</span>
                         </div>
                     </div>
+
                     <div class="card">
-                        <div class="card-media">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-                                <circle cx="100" cy="100" r="80" fill="#27AE60" />
-                                <text x="100" y="100" text-anchor="middle" dy=".3em" font-family="Playfair Display" font-size="24" fill="#FFFFFF">JS</text>
+                        <div class="card-media" style="background: linear-gradient(135deg, #f59e0b22, #f59e0b44); padding: 2rem; display: flex; align-items: center; justify-content: center;">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                             </svg>
                         </div>
                         <div class="card-body">
-                            <h3>Jane Smith</h3>
-                            <p>Operations Manager</p>
-                            <p>Jane oversees our daily operations, ensuring our stores run smoothly and efficiently.</p>
+                            <span class="badge badge-sm" style="margin-bottom: 0.5rem; background: var(--accent); color: #0f172a;">Dairy & Pasture</span>
+                            <h3>Meadowbrook Creamery</h3>
+                            <p class="muted" style="font-size: 0.9rem; margin-bottom: 0.75rem;">Willamette Valley, OR — Managed by Thomas Wright</p>
+                            <p>Home to 100% grass-fed heirloom Jersey cows roaming open clover pastures. Their small-batch artisan butter and whole milk yogurt are crafted with uncompromising dedication.</p>
+                        </div>
+                        <div class="card-foot">
+                            <span class="tag">Raw Dairy</span>
+                            <span class="tag">Grass-Fed</span>
                         </div>
                     </div>
+
                     <div class="card">
-                        <div class="card-media">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-                                <circle cx="100" cy="100" r="80" fill="#E67E22" />
-                                <text x="100" y="100" text-anchor="middle" dy=".3em" font-family="Playfair Display" font-size="24" fill="#FFFFFF">MJ</text>
+                        <div class="card-media" style="background: linear-gradient(135deg, #0ea5e922, #0ea5e944); padding: 2rem; display: flex; align-items: center; justify-content: center;">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
                             </svg>
                         </div>
                         <div class="card-body">
-                            <h3>Mike Johnson</h3>
-                            <p>Head of Marketing</p>
-                            <p>Mike leads our marketing efforts, helping us connect with customers and grow our brand.</p>
+                            <span class="badge badge-sm" style="margin-bottom: 0.5rem; background: #0ea5e9; color: #fff;">Artisan Bakery</span>
+                            <h3>Wild Yeast Sourdough Co.</h3>
+                            <p class="muted" style="font-size: 0.9rem; margin-bottom: 0.75rem;">Portland, OR — Master Baker Chloe DuPont</p>
+                            <p>Specializing in slow-fermented organic sourdough breads milled from Pacific Northwest wheat. Every loaf undergoes a 36-hour natural proofing cycle for unmatched crust and digestibility.</p>
+                        </div>
+                        <div class="card-foot">
+                            <span class="tag">Ancient Grains</span>
+                            <span class="tag">Wood-Fired</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Our Values & Quality Pledge -->
         <section class="section">
             <div class="container">
-                <div class="section-head">
-                    <h2>Our Values</h2>
-                    <p class="lead">The principles that guide us every day.</p>
-                </div>
-                <div class="grid grid-2">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="icon-badge">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                                </svg>
-                            </div>
-                            <h3>Quality</h3>
-                            <p>We are committed to providing the highest quality products to our customers.</p>
-                        </div>
+                <div class="split" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                    <div>
+                        <span class="eyebrow">The Fresh Basket Standard</span>
+                        <h2>No Compromise on Quality or Ethics</h2>
+                        <p class="lead" style="margin-top: 1rem;">Every single item on our shelves passes a strict curation audit. If we wouldn't proudly serve it to our own children, it doesn't make the cut.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <div><strong>Zero Artificial Preservatives:</strong> Clean labels with real, recognizable ingredients only.</div>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <div><strong>Fair Living Wages:</strong> We guarantee above-market pay and comprehensive benefits for all staff and partner growers.</div>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <div><strong>100% Freshness Guarantee:</strong> Love your produce or we'll refund or replace it instantly, no questions asked.</div>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="icon-badge">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                </svg>
+                    <div class="card" style="background: var(--surface-2); padding: 3rem; border: 2px dashed var(--primary);">
+                        <blockquote style="font-size: 1.25rem; font-style: italic; color: var(--ink); line-height: 1.6; margin-bottom: 1.5rem;">
+                            &ldquo;When you buy from Fresh Basket, you aren't just stocking your refrigerator — you are casting a vote for a cleaner, fairer, and more delicious food system.&rdquo;
+                        </blockquote>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;">JD</div>
+                            <div>
+                                <div style="font-weight: 700; color: var(--ink);">Jonathan Drake</div>
+                                <div class="muted" style="font-size: 0.9rem;">Founder & Executive Director</div>
                             </div>
-                            <h3>Community</h3>
-                            <p>We believe in giving back to the community that supports us.</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="icon-badge">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                </svg>
-                            </div>
-                            <h3>Sustainability</h3>
-                            <p>We are dedicated to sustainable practices and reducing our environmental impact.</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="icon-badge">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="9" cy="7" r="4"></circle>
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                </svg>
-                            </div>
-                            <h3>Customer Service</h3>
-                            <p>We strive to provide exceptional customer service to every customer who walks through our doors.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="cta-band">
+        <!-- CTA Band -->
+        <section class="cta-band" style="background: var(--primary); color: #fff; padding: 4rem 0; text-align: center;">
             <div class="container">
-                <h2>Ready to shop with us?</h2>
-                <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+                <h2 style="color: #fff; margin-bottom: 1rem;">Taste the Difference Today</h2>
+                <p class="lead" style="color: #f0fdf4; max-width: 600px; margin: 0 auto 2rem;">Experience farm-fresh organic goods delivered straight to your doorstep within hours.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="shop.html" class="btn" style="background: #fff; color: var(--primary); font-weight: 700;">Start Shopping Now</a>
+                    <a href="contact.html" class="btn btn-ghost" style="border-color: #fff; color: #fff;">Get in Touch</a>
+                </div>
             </div>
         </section>
     </main>
@@ -232,53 +237,39 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-col">
-                    <h3>Fresh Basket</h3>
-                    <p>Your neighborhood grocery store, fresh every day.</p>
+                <div>
+                    <a class="brand" href="index.html" style="margin-bottom: 1rem; display: inline-flex;">
+                        <span class="brand-mark">FB</span>
+                        <span class="brand-name" style="color: #fff;">Fresh Basket</span>
+                    </a>
+                    <p class="muted" style="color: #94a3b8;">Your neighborhood market for farm-fresh groceries delivered daily with care.</p>
                 </div>
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="shop.html">Shop</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li><a href="shop.html" style="color: #94a3b8;">Shop All Products</a></li>
+                        <li><a href="about.html" style="color: #94a3b8;">Our Story & Mission</a></li>
+                        <li><a href="contact.html" style="color: #94a3b8;">Store Location & Contact</a></li>
+                        <li><a href="checkout.html" style="color: #94a3b8;">Secure Checkout</a></li>
                     </ul>
                 </div>
-                <div class="footer-col">
-                    <h3>Contact Us</h3>
-                    <address>
-                        123 Main Street<br>
-                        Portland, OR 97201<br>
-                        Phone: (503) 555-1234<br>
-                        Email: info@freshbasket.com
-                    </address>
+                <div>
+                    <h4>Departments</h4>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li><a href="shop.html?dept=produce" style="color: #94a3b8;">Fresh Produce</a></li>
+                        <li><a href="shop.html?dept=dairy" style="color: #94a3b8;">Dairy & Eggs</a></li>
+                        <li><a href="shop.html?dept=bakery" style="color: #94a3b8;">Artisan Bakery</a></li>
+                        <li><a href="shop.html?dept=pantry" style="color: #94a3b8;">Pantry & Staples</a></li>
+                    </ul>
                 </div>
-                <div class="footer-col">
-                    <h3>Follow Us</h3>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="Twitter">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="Instagram">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                            </svg>
-                        </a>
-                    </div>
+                <div>
+                    <h4>Visit Us</h4>
+                    <p class="muted" style="color: #94a3b8; margin-bottom: 0.5rem;">742 Evergreen Terrace<br>Portland, OR 97201</p>
+                    <p class="muted" style="color: #94a3b8;">Daily: 7:00 AM – 9:00 PM<br>Phone: (503) 555-0199</p>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
+            <div class="footer-bottom" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: #94a3b8;">
+                <p>&copy; 2012–2025 Fresh Basket Grocery Co. All rights reserved.</p>
             </div>
         </div>
     </footer>
