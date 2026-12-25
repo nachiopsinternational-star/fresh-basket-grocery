@@ -55,6 +55,7 @@
                     <span class="eyebrow">Artisanal Marketplace</span>
                     <h1>Browse All 24 Farm-Fresh Products</h1>
                     <p class="lead">Directly sourced from local regenerative farms and trusted artisan makers.</p>
+                    <p class="muted" id="product-count" aria-live="polite" style="margin-top: .75rem;"></p>
                 </div>
                 
                 <div class="filter-bar">
@@ -63,13 +64,17 @@
                         <button class="tag" data-filter="produce">Produce</button>
                         <button class="tag" data-filter="dairy-eggs">Dairy & Eggs</button>
                         <button class="tag" data-filter="bakery">Bakery</button>
+                        <button class="tag" data-filter="meat">Meat &amp; Seafood</button>
                         <button class="tag" data-filter="pantry">Pantry</button>
                         <button class="tag" data-filter="beverages">Beverages</button>
                         <button class="tag" data-filter="snacks">Snacks</button>
                         <button class="tag" data-filter="frozen">Frozen</button>
-                        <button class="tag" data-filter="household">Household</button>
                     </div>
                     <div class="filter-controls">
+                        <div class="field">
+                            <label for="shop-search">Search Products</label>
+                            <input type="search" id="shop-search" placeholder="Apples, bread, coffee...">
+                        </div>
                         <div class="field">
                             <label for="price-range">Max Price: <span id="price-value">$25</span></label>
                             <input type="range" id="price-range" min="2" max="25" step="1" value="25">
@@ -78,10 +83,9 @@
                             <label for="sort">Sort By</label>
                             <select id="sort">
                                 <option value="featured">Featured</option>
-                                <option value="name-asc">Name (A-Z)</option>
-                                <option value="name-desc">Name (Z-A)</option>
-                                <option value="price-asc">Price (Low to High)</option>
-                                <option value="price-desc">Price (High to Low)</option>
+                                <option value="name">Name (A-Z)</option>
+                                <option value="price-low">Price (Low to High)</option>
+                                <option value="price-high">Price (High to Low)</option>
                                 <option value="rating">Highest Rated</option>
                             </select>
                         </div>
@@ -92,7 +96,7 @@
                     <!-- Product cards rendered dynamically by app.js -->
                 </div>
 
-                <div id="no-results" class="hidden" style="text-align: center; padding: 4rem 1rem;">
+                <div id="no-results" hidden style="text-align: center; padding: 4rem 1rem;">
                     <h3>No matching groceries found</h3>
                     <p>Try adjusting your search query, filter department, or price range.</p>
                     <button class="btn btn-primary" id="reset-filters" style="margin-top: 1rem;">Reset All Filters</button>
@@ -101,7 +105,7 @@
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-section">

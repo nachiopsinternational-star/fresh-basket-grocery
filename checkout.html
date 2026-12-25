@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - Fresh Basket</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="brand.css">
     <script src="data.js" defer></script>
@@ -12,208 +13,144 @@
 <body>
     <header class="site-header">
         <div class="nav container">
-            <a href="index.html" class="brand">
+            <a href="index.html" class="brand" aria-label="Fresh Basket home">
                 <span class="brand-mark">FB</span>
                 <span class="brand-name">Fresh Basket</span>
             </a>
-            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
-            <nav class="nav">
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <button class="icon-btn" aria-label="Search">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </button>
-                    <button class="icon-btn" aria-label="Cart">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        <span class="badge">0</span>
-                    </button>
-                </div>
-            </nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-toggle-btn" aria-label="Search products" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="icon-btn" id="cart-toggle-btn" aria-label="Open cart" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge cart-count">0</span>
+                </button>
+            </div>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
         </div>
     </header>
 
     <main>
-        <section class="section">
+        <section class="section" id="checkout-section" aria-labelledby="checkout-title">
             <div class="container">
-                <h2 class="section-head">Checkout</h2>
-                <div class="grid grid-2">
-                    <div>
-                        <h3>Shipping Information</h3>
-                        <form id="checkout-form" class="form">
-                            <div class="form-row">
-                                <label for="shipping-name">Name</label>
-                                <input type="text" id="shipping-name" name="name" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="shipping-address">Address</label>
-                                <input type="text" id="shipping-address" name="address" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="shipping-city">City</label>
-                                <input type="text" id="shipping-city" name="city" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="shipping-state">State</label>
-                                <input type="text" id="shipping-state" name="state" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="shipping-zip">ZIP Code</label>
-                                <input type="text" id="shipping-zip" name="zip" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="shipping-email">Email</label>
-                                <input type="email" id="shipping-email" name="email" required>
-                            </div>
-                            <div class="form-row">
-                                <label for="shipping-phone">Phone</label>
-                                <input type="tel" id="shipping-phone" name="phone">
-                            </div>
-                        </form>
-                    </div>
-                    <div>
-                        <h3>Order Summary</h3>
-                        <div id="order-summary" class="card">
-                            <div class="card-body">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th>Product</th>
-                                            <th>Price</th>
-                                            <th>Quantity</th>
-                                            <th>Total</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="order-items">
-                                        <!-- Order items will be inserted here -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+                <div class="section-head">
+                    <span class="eyebrow">Secure checkout</span>
+                    <h1 id="checkout-title">Complete Your Order</h1>
+                    <p class="lead">Enter your delivery details and review your fresh basket before placing the order.</p>
+                </div>
+                <form id="checkout-form" class="form" novalidate>
+                    <div class="grid grid-2">
                         <div class="card">
                             <div class="card-body">
-                                <div class="cart-total">
-                                    <span>Subtotal:</span>
-                                    <span id="subtotal">$0.00</span>
+                                <h2 style="font-size: 1.4rem;">Delivery Information</h2>
+                                <div class="field">
+                                    <label for="shipping-name">Full Name</label>
+                                    <input type="text" id="shipping-name" name="name" autocomplete="name" placeholder="Jane Doe" required>
                                 </div>
-                                <div class="cart-total">
-                                    <span>Shipping:</span>
-                                    <span id="shipping">$5.00</span>
+                                <div class="field">
+                                    <label for="shipping-address">Street Address</label>
+                                    <input type="text" id="shipping-address" name="address" autocomplete="street-address" placeholder="1240 SW Morrison St" required>
                                 </div>
-                                <div class="cart-total">
-                                    <span>Tax:</span>
-                                    <span id="tax">$0.00</span>
-                                </div>
-                                <div class="cart-total">
-                                    <span>Total:</span>
-                                    <span id="total">$5.00</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <h4>Delivery Date</h4>
                                 <div class="form-row">
-                                    <label for="delivery-date">Select a delivery date</label>
+                                    <div class="field">
+                                        <label for="shipping-city">City</label>
+                                        <input type="text" id="shipping-city" name="city" autocomplete="address-level2" placeholder="Portland" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="shipping-state">State</label>
+                                        <input type="text" id="shipping-state" name="state" autocomplete="address-level1" placeholder="OR" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="field">
+                                        <label for="shipping-zip">ZIP Code</label>
+                                        <input type="text" id="shipping-zip" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="97205" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="shipping-phone">Phone</label>
+                                        <input type="tel" id="shipping-phone" name="phone" autocomplete="tel" placeholder="(503) 555-0198">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="shipping-email">Email</label>
+                                    <input type="email" id="shipping-email" name="email" autocomplete="email" placeholder="jane@example.com" required>
+                                </div>
+                                <div class="field">
+                                    <label for="delivery-date">Preferred Delivery Date</label>
                                     <input type="date" id="delivery-date" name="delivery-date" required>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <h4>Payment Method</h4>
-                                <div class="form-row">
-                                    <label for="card-number">Card Number</label>
-                                    <input type="text" id="card-number" name="card-number" required>
-                                </div>
-                                <div class="form-row">
-                                    <label for="expiry-date">Expiry Date</label>
-                                    <input type="text" id="expiry-date" name="expiry-date" required>
-                                </div>
-                                <div class="form-row">
-                                    <label for="cvv">CVV</label>
-                                    <input type="text" id="cvv" name="cvv" required>
+                                <div class="field">
+                                    <label for="delivery-notes">Delivery Notes (optional)</label>
+                                    <textarea id="delivery-notes" name="notes" rows="2" placeholder="Gate code, porch instructions, or substitutions"></textarea>
                                 </div>
                             </div>
                         </div>
-                        <button id="place-order" class="btn btn-primary">Place Order</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <h3>Fresh Basket</h3>
-                    <p>Farm Fresh Groceries Delivered Daily</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook">f</a>
-                        <a href="#" aria-label="Twitter">t</a>
-                        <a href="#" aria-label="Instagram">i</a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="shop.html">Shop</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Contact Info</h4>
-                    <p>123 Market Street<br>Farmington, CA 94538<br>Phone: (555) 123-4567<br>Email: info@freshbasket.com</p>
-                </div>
-                <div>
-                    <h4>Newsletter</h4>
-                    <p>Subscribe to get special offers and updates</p>
-                    <form id="newsletter-form">
-                        <div class="form-row">
-                            <input type="email" placeholder="Your email" required>
-                            <button type="submit" class="btn btn-sm btn-primary">Subscribe</button>
+                        <div>
+                            <div class="card" style="margin-bottom: 1.25rem;">
+                                <div class="card-body">
+                                    <h2 style="font-size: 1.4rem;">Order Summary</h2>
+                                    <div id="checkout-items" aria-live="polite">
+                                        <p class="muted">Loading your basket...</p>
+                                    </div>
+                                    <div style="border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; display: grid; gap: .45rem;">
+                                        <div style="display: flex; justify-content: space-between;"><span>Subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+                                        <div style="display: flex; justify-content: space-between;"><span>Delivery</span><span id="checkout-shipping">$0.00</span></div>
+                                        <div style="display: flex; justify-content: space-between;"><span>Estimated tax</span><span id="checkout-tax">$0.00</span></div>
+                                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-top: .35rem;"><span>Total</span><span id="checkout-total">$0.00</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" style="margin-bottom: 1.25rem;">
+                                <div class="card-body">
+                                    <h2 style="font-size: 1.4rem;">Payment Details</h2>
+                                    <div class="field">
+                                        <label for="card-number">Card Number</label>
+                                        <input type="text" id="card-number" name="card-number" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="field">
+                                            <label for="expiry-date">Expiry Date</label>
+                                            <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" required>
+                                        </div>
+                                        <div class="field">
+                                            <label for="cvv">CVV</label>
+                                            <input type="text" id="cvv" name="cvv" inputmode="numeric" placeholder="123" required>
+                                        </div>
+                                    </div>
+                                    <p class="form-note">This demo store does not charge real cards. Your details stay in this browser.</p>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="place-order" class="btn btn-primary btn-block">Place Order</button>
+                            <p style="margin-top: 1rem;"><a class="btn btn-ghost btn-block" href="shop.html">← Continue shopping</a></p>
                         </div>
-                    </form>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <div class="toast-wrap" id="toast-wrap"></div>
-
-    <script src="app.js"></script>
-</body>
-</html>ce Order</button>
                     </div>
-                </div>
+                </form>
             </div>
         </section>
-        <section id="order-success" class="section" style="display: none;">
+
+        <section class="section" id="order-success" aria-labelledby="success-title" hidden>
             <div class="container">
-                <div class="card">
-                    <div class="card-body">
-                        <h2 class="section-head">Order Confirmed!</h2>
-                        <p>Thank you for your order. Your order number is <span id="order-number"></span>.</p>
-                        <p>We've sent a confirmation email to <span id="customer-email"></span>.</p>
-                        <p>Your order will be delivered on <span id="delivery-date-confirm"></span>.</p>
-                        <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                <div class="card" style="max-width: 640px; margin-inline: auto;">
+                    <div class="card-body" style="text-align: center; padding: 2.5rem;">
+                        <div style="font-size: 3.5rem;" aria-hidden="true">🎉</div>
+                        <h1 id="success-title" style="font-size: 2rem;">Order Confirmed!</h1>
+                        <p class="muted">Thank you for shopping with Fresh Basket. Your order <strong id="order-number"></strong> is being packed with care.</p>
+                        <p class="muted">A confirmation was sent to <strong id="customer-email"></strong>. Delivery is scheduled for <strong id="delivery-date-confirm"></strong>.</p>
+                        <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
+                            <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+                            <a href="index.html" class="btn btn-ghost">Back to Home</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -224,8 +161,11 @@
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <h3>Fresh Basket</h3>
-                    <p>Farm Fresh Groceries Delivered Daily</p>
+                    <a href="index.html" class="brand">
+                        <span class="brand-mark">FB</span>
+                        <span class="brand-name">Fresh Basket</span>
+                    </a>
+                    <p>Farm-fresh groceries and artisan staples delivered daily. Supporting local growers and sustainable practices.</p>
                 </div>
                 <div>
                     <h4>Quick Links</h4>
@@ -238,31 +178,30 @@
                 </div>
                 <div>
                     <h4>Contact Us</h4>
-                    <address>
-                        123 Market Street<br>
-                        Groceryville, CA 90210<br>
-                        <a href="tel:+15551234567">(555) 123-4567</a><br>
-                        <a href="mailto:info@freshbasket.com">info@freshbasket.com</a>
-                    </address>
+                    <ul>
+                        <li><a href="tel:+15037894321">(503) 789-4321</a></li>
+                        <li><a href="mailto:support@freshbasket.market">support@freshbasket.market</a></li>
+                        <li>1240 SW Morrison St, Portland, OR 97205</li>
+                    </ul>
                 </div>
                 <div>
                     <h4>Newsletter</h4>
-                    <form id="newsletter-form">
+                    <p>Weekly seasonal tips and member offers.</p>
+                    <form id="newsletter-form" class="form">
                         <div class="form-row">
-                            <input type="email" placeholder="Your email" required>
-                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                            <input type="email" name="email" aria-label="Email address" placeholder="Your email address" required>
+                            <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
                         </div>
                     </form>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023 Fresh Basket. All rights reserved.</p>
+                <p>&copy; 2026 Fresh Basket. All rights reserved.</p>
+                <p>Fresh from local farms, every day.</p>
             </div>
         </div>
     </footer>
 
-    <div id="toast-container" class="toast"></div>
-
-    <script src="app.js"></script>
+    <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 </body>
 </html>

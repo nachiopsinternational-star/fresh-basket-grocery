@@ -89,6 +89,29 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
 }
+/* Search, filters, helper states and app enhancements */
+.search-form { display: none; background: var(--surface); border-bottom: 1px solid var(--line); }
+.search-form.is-open { display: block; }
+[hidden], .hidden { display: none !important; }
+.icon-btn .badge { position: absolute; top: -6px; right: -6px; font-size: 0.68rem; padding: 0.1rem 0.42rem; }
+.hero-art .hero-card { max-width: 240px; }
+.filter-bar { display: grid; gap: 1rem; margin-bottom: 2rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-chips .tag { cursor: pointer; }
+.filter-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+.filter-controls .field { margin-bottom: 0; }
+.filter-controls input[type="range"] { width: 100%; padding: 0; }
+.site-footer h3 { color: #fff; font-family: var(--font-body); font-size: 0.95rem; }
+.site-footer p { color: #c9c4bc; }
+.site-footer h4 { color: #fff; }
+.faq-question { width: 100%; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: none; border: none; text-align: left; font-size: 1rem; font-weight: 600; color: var(--ink); }
+.faq-question[aria-expanded="true"] .faq-icon { transform: rotate(180deg); }
+.faq-icon { transition: transform 0.2s ease; flex-shrink: 0; }
+@media (max-width: 768px) {
+  .filter-controls { grid-template-columns: 1fr; }
+  .hero-art .hero-card { max-width: 200px; font-size: 0.78rem; }
+}
+
 /* Contact Page Styles */
 .faq-grid {
     display: grid;
