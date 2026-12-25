@@ -11,7 +11,7 @@
 </head>
 <body>
     <header class="site-header">
-        <div class="container nav">
+        <div class="nav container">
             <a href="index.html" class="brand">
                 <span class="brand-mark">FB</span>
                 <span class="brand-name">Fresh Basket</span>
@@ -23,15 +23,15 @@
                 <li><a href="contact.html" class="active">Contact</a></li>
             </ul>
             <div class="nav-actions">
-                <button class="icon-btn" aria-label="Search Products">
+                <button class="icon-btn" aria-label="Search Products" id="search-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </button>
-                <button class="icon-btn" aria-label="Cart">
+                <button class="icon-btn" aria-label="Cart" id="cart-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                    <span class="badge">0</span>
+                    <span class="badge cart-count">0</span>
                 </button>
             </div>
-            <button class="nav-toggle" aria-label="Menu">
+            <button class="nav-toggle" aria-label="Menu" id="nav-toggle">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
         </div>
@@ -117,7 +117,6 @@
                                         <text x="250" y="132" fill="white" font-family="var(--font-sans)" font-size="12" font-weight="bold" text-anchor="middle">Fresh Basket</text>
                                         <text x="250" y="148" fill="#22c55e" font-family="var(--font-sans)" font-size="9" text-anchor="middle">1240 SW Morrison</text>
                                         <circle cx="250" cy="175" r="8" fill="#22c55e" opacity="0.6"/>
-                                        <circle cx="250" cy="175" r="3" fill="#112211"/>
                                     </svg>
                                 </div>
                             </div>
@@ -130,116 +129,100 @@
         <section class="section section-alt">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">Got Questions?</span>
-                    <h2>Frequently Asked Questions</h2>
-                    <p class="lead">Everything you need to know about our organic grocery delivery, pickup, and farm partnerships.</p>
+                    <span class="eyebrow">Frequently Asked Questions</span>
+                    <h2>Common Questions About Fresh Basket</h2>
                 </div>
-                <div class="grid grid-2" style="align-items: start;">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="text-primary mb-2">How does same-day delivery work?</h4>
-                            <p>Orders placed before 1:00 PM local time are packed fresh from our cooler shelves and delivered right to your doorstep between 4:00 PM and 8:00 PM the same day.</p>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>What makes Fresh Basket different from other grocery stores?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Fresh Basket is committed to sourcing 100% of our produce from local farms within 200 miles of our Portland headquarters. We also offer organic, seasonal, and specialty items that you won't find in conventional grocery stores.</p>
                         </div>
                     </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="text-primary mb-2">Are all your products 100% organic?</h4>
-                            <p>We prioritize certified organic produce and non-GMO pantry goods. Any conventional item (like transitional local honey) is explicitly labeled with grower notes on its tag.</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="text-primary mb-2">What is your freshness guarantee?</h4>
-                            <p>If you receive any produce or dairy item that does not meet your absolute satisfaction in terms of crispness or quality, snap a photo and contact us for an instant store credit.</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="text-primary mb-2">Can I modify or add to my active order?</h4>
-                            <p>Yes! You can add items to your basket up to 3 hours before your scheduled delivery window through your customer account portal or by calling our support line.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <section class="section cta-band">
-            <div class="container text-center">
-                <span class="eyebrow">Stay Connected</span>
-                <h2>Join the Fresh Basket Community</h2>
-                <p class="lead max-width-600 mx-auto">Get weekly seasonal recipes, early access to heirloom harvests, and member-only organic discounts directly in your inbox.</p>
-                <form id="newsletter-form" class="form-inline mt-4" style="max-width: 500px; margin: 0 auto; display: flex; gap: 10px;">
-                    <input type="email" id="newsletter-email" placeholder="Enter your email address" required style="flex: 1; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--border);">
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
-                </form>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do you ensure the freshness of your produce?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Our produce is carefully selected and delivered daily to our marketplace. We work directly with local farmers who follow sustainable farming practices and use no synthetic pesticides or fertilizers.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>What is your return policy for fresh produce?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We accept returns on fresh produce within 24 hours of delivery if the items are still in their original packaging and show no signs of spoilage. Please contact our customer service team to initiate the return process.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do you offer wholesale or bulk purchasing options?</span>
+                            <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, we offer wholesale and bulk purchasing options for restaurants, caterers, and other businesses. Please contact our wholesale team at wholesale@freshbasket.market to discuss your specific needs and receive a customized quote.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
+                <div class="footer-col">
                     <a href="index.html" class="brand">
                         <span class="brand-mark">FB</span>
                         <span class="brand-name">Fresh Basket</span>
                     </a>
-                    <p class="mt-3">Your neighborhood market, championing regenerative agriculture and uncompromising freshness delivered directly to your kitchen.</p>
+                    <p class="mt-2">Farm-fresh groceries delivered daily to your doorstep. Supporting local farmers and sustainable practices.</p>
                 </div>
-                <div>
-                    <h3>Quick Navigation</h3>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="shop.html">Full Grocery Shop</a></li>
-                        <li><a href="about.html">Our Farm Story</a></li>
-                        <li><a href="contact.html">Contact & Support</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
-                <div>
-                    <h3>Departments</h3>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
                     <ul>
-                        <li><a href="shop.html?dept=produce">Fresh Produce</a></li>
-                        <li><a href="shop.html?dept=dairy">Dairy & Eggs</a></li>
-                        <li><a href="shop.html?dept=bakery">Artisan Bakery</a></li>
-                        <li><a href="shop.html?dept=pantry">Pantry & Staples</a></li>
+                        <li><a href="tel:+15037894321">(503) 789-4321</a></li>
+                        <li><a href="mailto:support@freshbasket.market">support@freshbasket.market</a></li>
+                        <li>1240 SW Morrison St, Portland, OR 97205</li>
                     </ul>
                 </div>
-                <div>
-                    <h3>Flagship Store</h3>
-                    <p>1240 SW Morrison St<br>Portland, OR 97205</p>
-                    <p class="mt-2"><strong>Hours:</strong> 7am - 9pm Daily</p>
-                    <p><strong>Phone:</strong> (503) 789-4321</p>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our weekly newsletter for fresh produce tips and special offers.</p>
+                    <form id="newsletter-form" class="form">
+                        <div class="form-row">
+                            <input type="email" id="newsletter-email" name="email" placeholder="Your email address" required>
+                            <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+                        </div>
+                    </form>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Fresh Basket Market Inc. All rights reserved. Certified B-Corporation.</p>
+                <p>&copy; 2026 Fresh Basket. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <div class="drawer" id="cart-drawer">
-        <div class="drawer-head">
-            <h3>Your Grocery Cart</h3>
-            <button class="icon-btn" id="close-cart" aria-label="Close cart">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-        </div>
-        <div class="drawer-body">
-            <div class="empty-cart-state">
-                <p>Your cart is empty.</p>
-            </div>
-        </div>
-        <div class="drawer-foot">
-            <div class="cart-total">
-                <span>Subtotal:</span>
-                <span id="cart-subtotal-amount">$0.00</span>
-            </div>
-            <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">Proceed to Checkout</a>
-        </div>
-    </div>
+    <div class="toast-wrap" id="toast-wrap"></div>
 
-    <div class="toast" id="toast">
-        <p id="toast-msg">Notification message here</p>
-    </div>
+    <script src="app.js"></script>
 </body>
 </html>

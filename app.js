@@ -337,3 +337,54 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// Contact Form Handler
+function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Validate form
+        if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+        }
+
+        // Show success toast
+        showToast('Thank you for your message! We will get back to you soon.');
+
+        // Reset form
+        this.reset();
+    });
+}
+
+// FAQ Accordion
+function initFAQAccordion() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    if (!faqItems.length) return;
+
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+
+        question.addEventListener('click', () => {
+            const isExpanded = question.getAttribute('aria-expanded') === 'true';
+            question.setAttribute('aria-expanded', !isExpanded);
+            item.classList.toggle('active');
+        });
+    });
+}
+
+// Initialize contact page features
+function initContactPage() {
+    initContactForm();
+    initFAQAccordion();
+}
+
+// Add to existing init function
+function init() {
+    // Existing initialization code...
+    initContactPage();
+}
