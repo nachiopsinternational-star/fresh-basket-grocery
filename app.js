@@ -388,3 +388,62 @@ function init() {
     // Existing initialization code...
     initContactPage();
 }
+
+
+function renderOrderSummary() {
+    const orderItems = document.getElementById('order-items');
+    orderItems.innerHTML = '';
+    let subtotal = 0;
+
+    cart.forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${item.name}</td>
+            <td>$${item.price.toFixed(2)}</td>
+            <td>${item.quantity}</td>
+            <td>$${(item.price * item.quantity).toFixed(2)}</td>
+        `;
+        orderItems.appendChild(row);
+        subtotal += item.price * item.quantity;
+    });
+
+    const tax = subtotal * 0.1;
+    const total = subtotal + tax + 5;
+
+    document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+    document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+}
+
+function placeOrder() {
+    const form = document.getElementById('checkout-form');
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const orderNumber = Math.floor(Math.random() * 1000000);
+    const email = document.getElementById('shipping-email').value;
+    const deliveryDate = document.getElementById('delivery-date').value;
+
+    document.getElementById('order-number').textContent = orderNumber;
+    document.getElementById('customer-email').textContent = email;
+    document.getElementById('delivery-date-confirm').textContent = deliveryDate;
+
+    document.querySelector('.section').style.display = 'none';
+    document.getElementById('order-success').style.display = 'block';
+
+    cart = [];
+    saveCart();
+}
+
+function initCheckout() {
+    renderOrderSummary();
+    document.getElementById('place-order').addEventListener('click', placeOrder);
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCheckout);
+} else {
+    initCheckout();
+}

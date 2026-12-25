@@ -152,20 +152,30 @@
                 </div>
             </div>
         </section>
+        <section id="order-success" class="section" style="display: none;">
+            <div class="container">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="section-head">Order Confirmed!</h2>
+                        <p>Thank you for your order. Your order number is <span id="order-number"></span>.</p>
+                        <p>We've sent a confirmation email to <span id="customer-email"></span>.</p>
+                        <p>Your order will be delivered on <span id="delivery-date-confirm"></span>.</p>
+                        <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <a href="index.html" class="brand">
-                        <span class="brand-mark">FB</span>
-                        <span class="brand-name">Fresh Basket</span>
-                    </a>
-                    <p>Your neighborhood market, delivered fresh.</p>
+                    <h3>Fresh Basket</h3>
+                    <p>Farm Fresh Groceries Delivered Daily</p>
                 </div>
                 <div>
-                    <h3>Quick Links</h3>
+                    <h4>Quick Links</h4>
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="shop.html">Shop</a></li>
@@ -174,10 +184,22 @@
                     </ul>
                 </div>
                 <div>
-                    <h3>Contact Us</h3>
-                    <p>123 Main Street, Portland, OR 97201</p>
-                    <p>(503) 123-4567</p>
-                    <p>info@freshbasket.com</p>
+                    <h4>Contact Us</h4>
+                    <address>
+                        123 Market Street<br>
+                        Groceryville, CA 90210<br>
+                        <a href="tel:+15551234567">(555) 123-4567</a><br>
+                        <a href="mailto:info@freshbasket.com">info@freshbasket.com</a>
+                    </address>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <form id="newsletter-form">
+                        <div class="form-row">
+                            <input type="email" placeholder="Your email" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </form>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -186,30 +208,8 @@
         </div>
     </footer>
 
-    <div class="drawer" id="cart-drawer">
-        <div class="drawer-head">
-            <h3>Your Cart</h3>
-            <button class="icon-btn" aria-label="Close cart">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-        <div class="drawer-body">
-            <p>Your cart is empty.</p>
-        </div>
-        <div class="drawer-foot">
-            <div class="cart-total">
-                <span>Subtotal:</span>
-                <span>$0.00</span>
-            </div>
-            <button id="checkout-btn" class="btn btn-primary">Checkout</button>
-        </div>
-    </div>
+    <div id="toast-container" class="toast"></div>
 
-    <div class="toast" id="toast">
-        <p id="toast-message"></p>
-    </div>
+    <script src="app.js"></script>
 </body>
 </html>
